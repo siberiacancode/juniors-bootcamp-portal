@@ -69,23 +69,26 @@ export const TaskSelectionSection = () => {
             aria-hidden='true'
             className='relative mx-auto mb-4 h-72 w-full sm:absolute sm:right-[-4%] sm:bottom-[-38%] sm:mb-0 sm:h-[125%] sm:w-[52%]'
           >
-            <AnimatePresence initial={false} mode='wait'>
+            {TASKS.map((task) => (
               <motion.div
-                key={selectedTaskId}
-                animate={{ opacity: 1, y: 0 }}
+                key={task.id}
+                animate={{
+                  opacity: selectedTaskId === task.id ? 1 : 0,
+                  y: selectedTaskId === task.id ? 0 : 20
+                }}
                 className='absolute inset-0 size-full'
-                exit={{ opacity: 0, y: 20 }}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
               >
                 <Image
                   fill
                   alt=''
                   className='object-contain object-bottom-right'
-                  src={TASK_MASCOTS[selectedTaskId]}
+                  loading='eager'
+                  src={TASK_MASCOTS[task.id]}
                 />
               </motion.div>
-            </AnimatePresence>
+            ))}
           </div>
 
           {TASKS.map((task) => (

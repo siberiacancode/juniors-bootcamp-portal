@@ -23,7 +23,7 @@ export const HowToPassSection = () => (
             className='text-[20px]/7 font-bold sm:text-[24px]/8'
             variant='title-md'
           >
-            <IntlText path={`page.tasks.section.howToPass.step.${index}` as MessagePath} />
+            <IntlText path={`page.tasks.section.howToPass.step.${index + 1}` as MessagePath} />
           </Typography>
         </li>
       ))}

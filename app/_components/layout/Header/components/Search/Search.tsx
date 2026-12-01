@@ -93,7 +93,7 @@ export const Search = ({ tree, variant }: SearchProps) => {
         </DialogTrigger>
       )}
       <DialogContent
-        className='top-[min(20vh,180px)] w-[460px] max-w-[calc(100%-24px)] translate-x-[-50%] translate-y-0 gap-0 rounded-[28px] p-3 shadow-xl sm:max-w-[460px]'
+        className='top-[min(20vh,180px)] w-[560px] max-w-[calc(100%-24px)] translate-x-[-50%] translate-y-0 gap-0 rounded-[28px] p-3 shadow-xl sm:max-w-[560px]'
         showCloseButton={false}
       >
         <DialogHeader className='sr-only'>
@@ -120,7 +120,11 @@ export const Search = ({ tree, variant }: SearchProps) => {
               />
             )}
           </div>
-          <CommandList aria-label={intl.formatMessage({ id: 'search.results' })} aria-live='polite'>
+          <CommandList
+            aria-label={intl.formatMessage({ id: 'search.results' })}
+            aria-live='polite'
+            className='scrollbar-none [&::-webkit-scrollbar]:hidden'
+          >
             <CommandEmpty>
               {isLoading && <IntlText path='search.loading' />}
               {!isLoading && <IntlText path='search.noResultsShort' />}
