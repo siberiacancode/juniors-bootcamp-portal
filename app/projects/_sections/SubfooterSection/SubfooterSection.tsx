@@ -16,7 +16,7 @@ export const SubfooterSection = () => {
       <div
         aria-hidden='true'
         className='pointer-events-none absolute inset-0 overflow-hidden rounded-32 lg:rounded-44'
-        style={{ backgroundImage: 'url(/images/textures/projects-subfooter.svg)' }}
+        style={{ backgroundImage: 'url(/images/textures/js.svg)' }}
       />
 
       <div className='relative z-10 flex max-w-160 flex-col items-start gap-6'>

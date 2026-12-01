@@ -87,7 +87,7 @@ const ProjectCardCodeLink = ({ className, render, ...props }: useRender.Componen
     props: {
       ...props,
       className: cn(
-        'rounded-4 focus-visible:outline-2 focus-visible:outline-ring [&>svg]:size-6',
+        'rounded-full focus-visible:outline-2 focus-visible:outline-ring [&>svg]:size-7',
         className
       ),
       'data-slot': 'project-card-code-link'
@@ -100,7 +100,7 @@ const ProjectCardFramework = ({ className, render, ...props }: useRender.Compone
     render,
     props: {
       ...props,
-      className: cn('inline-flex [&>svg]:size-6', className),
+      className: cn('inline-flex [&>svg]:size-7', className),
       'data-slot': 'project-card-framework'
     }
   });

@@ -1,4 +1,4 @@
-export type ProjectFramework = 'angular' | 'next' | 'nuxt' | 'react' | 'vue';
+export type ProjectFramework = 'angular' | 'next' | 'nuxt' | 'react' | 'reatom' | 'vue';
 export type ProjectTask = 'cars' | 'cinema' | 'delivery' | 'games' | 'pizza';
 
 export interface Project {

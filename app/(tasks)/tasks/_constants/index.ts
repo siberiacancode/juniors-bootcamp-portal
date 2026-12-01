@@ -1,24 +1,5 @@
 import { LINKS } from '@/constants';
 
-export const TAB_COLOR_MAP = {
-  '📦': {
-    background: 'data-active:bg-(--color-green-100) hover:bg-(--color-green-50)',
-    title: 'drop-shadow-[3px_0_0_rgb(80_201_114)]'
-  },
-  '🏍️': {
-    background: 'data-active:bg-(--color-blue-100) hover:bg-(--color-blue-50)',
-    title: 'drop-shadow-[3px_0_0_rgb(29_114_241)]'
-  },
-  '🍿': {
-    background: 'data-active:bg-(--color-pink-100) hover:bg-(--color-pink-50)',
-    title: 'drop-shadow-[3px_0_0_rgb(232_91_254)]'
-  },
-  '🍕': {
-    background: 'data-active:bg-(--color-red-100) hover:bg-(--color-red-50)',
-    title: 'drop-shadow-[3px_0_0_rgb(241_78_29)]'
-  }
-};
-
 export const TAGS = [
   {
     href: LINKS.CONTENT.DESIGN,
@@ -42,43 +23,60 @@ export const TAGS = [
   // }
 ] as const;
 
-export const FAQ_ITEMS = Array.from({ length: 3 }, (_, index) => ({
+export const FAQ_ITEMS = Array.from({ length: 6 }, (_, index) => ({
   question: `page.tasks.section.faq.${index}.question` as MessagePath,
   answer: `page.tasks.section.faq.${index}.answer` as MessagePath
 }));
 
-export const ROADMAP = Array.from(
-  { length: 4 },
-  (_, index) => `page.tasks.section.roadmap.step.${index + 1}` as MessagePath
-);
-
 export const TASKS = [
   {
-    emoji: '📦',
-    title: 'page.tasks.cards.delivery.title',
-    description: 'page.tasks.cards.delivery.description',
-    href: '/tasks/delivery',
-    design: LINKS.TASKS.DELIVERY.DESIGN
+    id: 'games',
+    tabColor: 'var(--color-purple-100)',
+    emoji: '🎮',
+    title: 'page.tasks.cards.games.title',
+    description: 'page.tasks.cards.games.description',
+    href: '/tasks/games',
+    backend: LINKS.TASKS.GAMES.BACKEND,
+    design: LINKS.TASKS.GAMES.DESIGN
   },
   {
-    emoji: '🏍️',
-    title: 'page.tasks.cards.cars.title',
-    description: 'page.tasks.cards.cars.description',
-    href: '/tasks/cars',
-    design: LINKS.TASKS.CARS.DESIGN
-  },
-  {
-    emoji: '🍿',
-    title: 'page.tasks.cards.cinema.title',
-    description: 'page.tasks.cards.cinema.description',
-    href: '/tasks/cinema',
-    design: LINKS.TASKS.CINEMA.DESIGN
-  },
-  {
+    id: 'pizza',
+    tabColor: 'var(--color-red-100)',
     emoji: '🍕',
     title: 'page.tasks.cards.pizza.title',
     description: 'page.tasks.cards.pizza.description',
     href: '/tasks/pizza',
+    backend: LINKS.TASKS.PIZZA.BACKEND,
     design: LINKS.TASKS.PIZZA.DESIGN
+  },
+  {
+    id: 'cars',
+    tabColor: 'var(--color-blue-100)',
+    emoji: '🏍️',
+    title: 'page.tasks.cards.cars.title',
+    description: 'page.tasks.cards.cars.description',
+    href: '/tasks/cars',
+    backend: LINKS.TASKS.CARS.BACKEND,
+    design: LINKS.TASKS.CARS.DESIGN
+  },
+  {
+    id: 'cinema',
+    tabColor: 'var(--color-pink-100)',
+    emoji: '🍿',
+    title: 'page.tasks.cards.cinema.title',
+    description: 'page.tasks.cards.cinema.description',
+    href: '/tasks/cinema',
+    backend: LINKS.TASKS.CINEMA.BACKEND,
+    design: LINKS.TASKS.CINEMA.DESIGN
+  },
+  {
+    id: 'delivery',
+    tabColor: 'var(--color-green-100)',
+    emoji: '📦',
+    title: 'page.tasks.cards.delivery.title',
+    description: 'page.tasks.cards.delivery.description',
+    href: '/tasks/delivery',
+    backend: LINKS.TASKS.DELIVERY.BACKEND,
+    design: LINKS.TASKS.DELIVERY.DESIGN
   }
 ] as const;

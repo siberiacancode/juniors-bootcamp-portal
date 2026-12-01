@@ -3,16 +3,9 @@
 import Image from 'next/image';
 import { useIntl } from 'react-intl';
 
-import type { Project, ProjectFramework } from '@/types';
+import type { Project } from '@/types';
 
-import {
-  AngularIcon,
-  GithubIcon,
-  NextIcon,
-  NuxtIcon,
-  ReactIcon,
-  VueIcon
-} from '@/components/icons';
+import { GithubIcon } from '@/components/icons';
 import {
   Button,
   Empty,
@@ -33,21 +26,14 @@ import {
   SelectValue
 } from '@/components/ui';
 import { LINKS } from '@/constants';
+import { PROJECT_FRAMEWORK_ICONS } from '@/constants/projects';
 import { IntlText } from '@/intl';
 
-import { TASK_LABELS, useGallerySection } from './hooks/useGallerySection';
+import { useGallerySection } from './hooks/useGallerySection';
 
 interface GallerySectionProps {
   projects: Project[];
 }
-
-const FRAMEWORK_ICONS = {
-  angular: AngularIcon,
-  next: NextIcon,
-  nuxt: NuxtIcon,
-  react: ReactIcon,
-  vue: VueIcon
-} satisfies Record<ProjectFramework, typeof ReactIcon>;
 
 export const GallerySection = ({ projects }: GallerySectionProps) => {
   const intl = useIntl();
@@ -120,8 +106,8 @@ export const GallerySection = ({ projects }: GallerySectionProps) => {
           <ol className='grid gap-5 md:grid-cols-2 lg:hidden'>
             {state.filteredProjects.map((project) => {
               const title =
-                project.name.trim() || intl.formatMessage({ id: TASK_LABELS[project.task] });
-              const FrameworkIcon = FRAMEWORK_ICONS[project.framework];
+                project.name.trim() || intl.formatMessage({ id: `select.task.${project.task}` });
+              const FrameworkIcon = PROJECT_FRAMEWORK_ICONS[project.framework];
               const codeUrl = `${LINKS.PROJECTS.REPOSITORY}/tree/main/${project.path}`;
 
               return (
@@ -179,9 +165,9 @@ export const GallerySection = ({ projects }: GallerySectionProps) => {
                   .filter((_, index) => index % 3 === column)
                   .map((project) => {
                     const title =
-                      project.name.trim() || intl.formatMessage({ id: TASK_LABELS[project.task] });
-                    const FrameworkIcon = FRAMEWORK_ICONS[project.framework];
-                    const codeUrl = `${LINKS.PROJECTS.REPOSITORY}/tree/main/${project.path}`;
+                      project.name.trim() ||
+                      intl.formatMessage({ id: `select.task.${project.task}` });
+                    const FrameworkIcon = PROJECT_FRAMEWORK_ICONS[project.framework];
 
                     return (
                       <li key={`${project.username}-${project.path}`}>
@@ -212,7 +198,7 @@ export const GallerySection = ({ projects }: GallerySectionProps) => {
                                   { id: 'page.projects.codeLabel' },
                                   { name: title, username: project.username }
                                 )}
-                                href={codeUrl}
+                                href={`${LINKS.PROJECTS.REPOSITORY}/tree/main/${project.path}`}
                                 rel='noopener noreferrer'
                                 target='_blank'
                                 onClick={() => functions.onProjectClick(project)}

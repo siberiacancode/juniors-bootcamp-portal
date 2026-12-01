@@ -15,7 +15,8 @@ export const LINKS = {
     SOURCE: 'https://github.com/siberiacancode/juniors-bootcamp-portal',
     DESIGN:
       'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-Landing?node-id=40000541-3429',
-    API: 'https://juniorsbootcamp.ru/api/rest'
+    API: 'https://juniorsbootcamp.ru/api/rest',
+    GRAPHQL_API: 'https://juniorsbootcamp.ru/api/graphql'
   },
   PROJECTS: {
     REPOSITORY: 'https://github.com/siberiacancode/juniors-bootcamp-examples',
@@ -24,25 +25,30 @@ export const LINKS = {
   },
   TESTER: 'https://juniorsbootcamp.ru/tester',
   TASKS: {
-    DELIVERY: {
-      BACKEND: 'https://juniorsbootcamp.ru/api/rest/deliverys',
+    GAMES: {
+      BACKEND: 'https://juniorsbootcamp.ru/api/rest#tag/games',
       DESIGN:
-        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001233-3&p=f&t=WTGuWYWClu9CmIR3-0'
-    },
-    CARS: {
-      BACKEND: 'https://juniorsbootcamp.ru/api/rest/cars',
-      DESIGN:
-        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001788-12641&p=f&t=WTGuWYWClu9CmIR3-0'
-    },
-    CINEMA: {
-      BACKEND: 'https://juniorsbootcamp.ru/api/rest/cinema',
-      DESIGN:
-        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001233-3&p=f&t=WTGuWYWClu9CmIR3-0'
+        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40003053-2182'
     },
     PIZZA: {
-      BACKEND: 'https://juniorsbootcamp.ru/api/rest/pizza',
+      BACKEND: 'https://juniorsbootcamp.ru/api/rest#tag/pizzas',
       DESIGN:
-        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001451-2938&p=f&t=WTGuWYWClu9CmIR3-0'
+        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40005909-3917'
+    },
+    CARS: {
+      BACKEND: 'https://juniorsbootcamp.ru/api/v1/rest/v1#tag/%EF%B8%8F-cars',
+      DESIGN:
+        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001517-225'
+    },
+    CINEMA: {
+      BACKEND: 'https://juniorsbootcamp.ru/api/v1/rest/v1#tag/cinema',
+      DESIGN:
+        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001451-2938'
+    },
+    DELIVERY: {
+      BACKEND: 'https://juniorsbootcamp.ru/api/v1/rest/v1#tag/delivery',
+      DESIGN:
+        'https://www.figma.com/design/dTtlKirZNUvr9POVt2lcRA/Juniors-Bootcamp-UI-kit?node-id=40001233-3'
     }
   }
 } as const;

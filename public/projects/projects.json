@@ -3,7 +3,7 @@
     "username": "zeroqs",
     "name": "Reatom delivery",
     "task": "delivery",
-    "framework": "react",
+    "framework": "reatom",
     "path": "examples/delivery/2"
   },
   {

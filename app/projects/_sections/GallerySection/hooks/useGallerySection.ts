@@ -5,26 +5,10 @@ import { useIntl } from 'react-intl';
 
 import type { Project, ProjectFramework, ProjectTask } from '@/types';
 
+import { PROJECT_FRAMEWORKS } from '@/constants/projects';
 import { yandexMetrika } from '@/lib/yandex-metrika';
 
 const PROJECT_TASKS = ['delivery', 'cars', 'cinema', 'pizza', 'games'] as const;
-const PROJECT_FRAMEWORKS = ['react', 'next', 'vue', 'nuxt', 'angular'] as const;
-
-const FRAMEWORK_LABELS = {
-  angular: 'select.framework.angular',
-  next: 'select.framework.next',
-  nuxt: 'select.framework.nuxt',
-  react: 'select.framework.react',
-  vue: 'select.framework.vue'
-} satisfies Record<ProjectFramework, MessagePath>;
-
-export const TASK_LABELS = {
-  cars: 'select.task.cars',
-  cinema: 'select.task.cinema',
-  delivery: 'select.task.delivery',
-  games: 'select.task.games',
-  pizza: 'select.task.pizza'
-} satisfies Record<ProjectTask, MessagePath>;
 
 const projectQueryParams = {
   task: parseAsStringLiteral(PROJECT_TASKS),
@@ -40,14 +24,14 @@ export const useGallerySection = (projects: Project[]) => {
     { value: 'all', label: intl.formatMessage({ id: 'select.task.all' }) },
     ...PROJECT_TASKS.map((task) => ({
       value: task,
-      label: intl.formatMessage({ id: TASK_LABELS[task] })
+      label: intl.formatMessage({ id: `select.task.${task}` })
     }))
   ];
   const frameworkOptions = [
     { value: 'all', label: intl.formatMessage({ id: 'select.framework.all' }) },
     ...PROJECT_FRAMEWORKS.map((framework) => ({
       value: framework,
-      label: intl.formatMessage({ id: FRAMEWORK_LABELS[framework] })
+      label: intl.formatMessage({ id: `select.framework.${framework}` })
     }))
   ];
 

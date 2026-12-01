@@ -1,0 +1,25 @@
+@startuml
+title Выбор и просмотр задания
+
+actor "Посетитель" as Visitor
+participant "Страница /tasks" as Page
+participant "Локальные данные заданий" as Tasks
+participant "Страница задания" as Details
+
+Visitor -> Page: Открывает /tasks
+Page -> Tasks: Читает карточки заданий
+Tasks --> Page: Пять готовых заданий
+Page --> Visitor: Показывает карточку магазина игр и выбранную вкладку
+opt Выбирает другое задание
+  Visitor -> Page: Активирует вкладку мышью или клавиатурой
+  Page --> Visitor: Обновляет выбранную карточку без перезагрузки
+end
+opt Открывает материалы
+  Visitor -> Page: Выбирает требования, API, макет или проекты
+  Page --> Visitor: Открывает соответствующий ресурс
+end
+Visitor -> Page: Нажимает «Начать задание»
+Page -> Details: Открывает /tasks/<id> выбранного задания
+Details --> Visitor: Показывает страницу задания
+
+@enduml

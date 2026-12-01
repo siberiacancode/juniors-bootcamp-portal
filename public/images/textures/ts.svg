@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="640" viewBox="0 0 1344 640" color="#121212">
+<defs><pattern id="taskTex" width="260" height="260" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<g fill="none" stroke="currentColor" stroke-opacity="0.07" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 86C34 75 22 66 23 53c1-8 8-12 15-10 5 2 8 6 10 10 3-5 6-9 12-10 8-1 13 5 12 13-1 11-12 20-24 30"></path>
+<path d="M140 22h-12v56h12"></path><path d="M176 22h12v56h-12"></path>
+<rect x="150" y="150" width="56" height="56" rx="10"></rect><path d="M160 170h20M170 170v27"></path><path d="M196 173c-1.5-3-4.5-4.5-8-4.5-4 0-7 2.2-7 5.6 0 3.6 3 5 7 6s7.2 2.6 7.2 6.4c0 3.6-3.2 6-7.6 6-3.6 0-6.4-1.6-7.8-4.4"></path>
+<path d="M62 146l-12 22h14l-10 24"></path>
+<path d="M30 236l10-10 10 10 10-10 10 10 10-10 10 10"></path>
+<circle cx="230" cy="108" r="14"></circle><path d="M224 112c3 4 9 4 12 0"></path><circle cx="225" cy="104" r="1.5"></circle><circle cx="235" cy="104" r="1.5"></circle>
+<path d="M219 229h14M226 222v14"></path></g>
+</pattern></defs>
+<rect width="100%" height="100%" fill="url(#taskTex)"/>
+</svg>

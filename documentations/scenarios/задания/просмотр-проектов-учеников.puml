@@ -1,0 +1,31 @@
+@startuml
+title Просмотр проектов учеников на странице заданий
+
+actor "Посетитель" as Visitor
+participant "Страница /tasks" as Page
+participant "Локальный снимок проектов" as Catalog
+participant "Репозиторий примеров" as GitHub
+participant "Страница /projects" as Projects
+
+Visitor -> Page: Открывает /tasks
+Page -> Catalog: Читает первые девять записей
+Catalog --> Page: Проекты в порядке снимка
+Page --> Visitor: Показывает карусель без скриншотов
+opt Просматривает следующие карточки
+  Visitor -> Page: Переключает точки или прокручивает карусель
+  Page --> Visitor: Показывает следующую позицию
+end
+alt Открывает код проекта
+  Visitor -> Page: Выбирает иконку GitHub
+  note over Page
+    После согласия на аналитику отправляется
+    project_code_click с username и task.
+  end note
+  Page -> GitHub: Открывает копию проекта по path в новой вкладке
+else Переходит в каталог
+  Visitor -> Page: Нажимает «Посмотреть все проекты»
+  Page -> Projects: Открывает /projects без фильтра
+  Projects --> Visitor: Показывает полный каталог
+end
+
+@enduml

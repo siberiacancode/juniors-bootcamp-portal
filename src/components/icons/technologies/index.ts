@@ -4,5 +4,6 @@ export * from './NextIcon';
 export * from './NodeIcon';
 export * from './NuxtIcon';
 export * from './ReactIcon';
+export * from './ReatomIcon';
 export * from './SvelteIcon';
 export * from './VueIcon';

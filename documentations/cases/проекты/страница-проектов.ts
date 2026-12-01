@@ -48,7 +48,7 @@ export const cases = createTestCases([
         action: 'Открыть /projects и проверить метатеги в исходном HTML страницы.',
         expected: [
           'title — «Проекты учеников | juniorsbootcamp», description — «Решения учеников по заданиям juniorsbootcamp. Смотрите код, сравнивайте подходы и делитесь своим проектом.».',
-          'Сохранены Open Graph-метатеги: og:image — /metadata/open-graph.png, og:image:type — image/png, og:image:width — 1200, og:image:height — 640.'
+          'Open Graph использует новое изображение /projects/opengraph-image.png размером 1200 × 630 px; опубликованные title и description сохранены.'
         ]
       }
     ]

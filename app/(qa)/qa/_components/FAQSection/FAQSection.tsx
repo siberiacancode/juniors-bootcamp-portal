@@ -30,7 +30,7 @@ export const FAQSection = () => (
       <IntlText path='page.qa.faq.title' />
     </Typography>
 
-    <Accordion collapsible defaultValue={FAQ_ITEMS[0].question} type='single'>
+    <Accordion defaultValue={[FAQ_ITEMS[0].question]}>
       {FAQ_ITEMS.map(({ answer, question }) => (
         <AccordionItem
           key={question}
