@@ -1,14 +1,9 @@
 import { guidesSource, tasksSource } from '@/lib/source';
 
-import { DesktopHeader, MobileHeader } from './components';
+import { HeaderContent } from './HeaderContent';
 
 export const Header = () => {
   const tree = [...tasksSource.pageTree.children, ...guidesSource.pageTree.children];
 
-  return (
-    <>
-      <DesktopHeader tree={tree} />
-      <MobileHeader />
-    </>
-  );
+  return <HeaderContent tree={tree} />;
 };

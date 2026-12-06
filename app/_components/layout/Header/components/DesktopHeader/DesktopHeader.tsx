@@ -1,5 +1,7 @@
 'use client';
 
+import type { RefObject } from 'react';
+
 import {
   ArrowRightIcon,
   BookOpenIcon,
@@ -42,9 +44,14 @@ import {
 import { LINKS } from '@/constants';
 import { IntlText } from '@/intl';
 
+import type { HeaderAccount } from '../Account/HeaderAccount';
+
+import { DesktopAccount } from '../Account/DesktopAccount';
 import { Search } from '../Search/Search';
 
 interface DesktopHeaderProps {
+  account: HeaderAccount;
+  homeRef: RefObject<HTMLAnchorElement | null>;
   tree: typeof tasksSource.pageTree.children;
 }
 
@@ -64,14 +71,15 @@ const ThemeButton = dynamic(
   }
 );
 
-export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
+export const DesktopHeader = ({ account, homeRef, tree }: DesktopHeaderProps) => {
   const intl = useIntl();
 
   return (
     <header className='relative z-40 hidden w-full bg-background text-foreground min-[861px]:block'>
-      <div className='relative z-3 mx-auto flex h-22 max-w-7xl items-center gap-6 px-9 py-3'>
+      <div className='relative z-3 mx-auto flex h-22 max-w-7xl items-center gap-6 px-9 py-3 max-[1280px]:gap-2 max-[1280px]:px-4'>
         <Link
-          className='mr-4 font-pixelify-sans text-[32px]/10 font-bold tracking-wide text-foreground'
+          ref={homeRef}
+          className='mr-4 font-pixelify-sans text-[32px]/10 font-bold tracking-wide text-foreground max-[1280px]:mr-1'
           href='/'
         >
           jb
@@ -80,7 +88,7 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
         <NavigationMenu className='flex-none'>
           <NavigationMenuList className='gap-0.5'>
             <NavigationMenuItem value='tasks'>
-              <NavigationMenuTrigger className='text-foreground hover:bg-muted'>
+              <NavigationMenuTrigger className='text-foreground hover:bg-muted max-[1280px]:px-2'>
                 <IntlText path='navigation.tasks' />
               </NavigationMenuTrigger>
               <NavigationMenuContent className='w-[340px]'>
@@ -188,7 +196,7 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem value='docs'>
-              <NavigationMenuTrigger className='text-foreground hover:bg-muted'>
+              <NavigationMenuTrigger className='text-foreground hover:bg-muted max-[1280px]:px-2'>
                 <IntlText path='navigation.docs' />
               </NavigationMenuTrigger>
               <NavigationMenuContent className='w-[320px]'>
@@ -243,14 +251,14 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink
-                className='h-10 rounded-full px-6 text-[14px] font-medium tracking-wide text-foreground hover:bg-muted'
+                className='h-10 rounded-full px-6 text-[14px] font-medium tracking-wide text-foreground hover:bg-muted max-[1280px]:px-2'
                 render={<Link href='/qa' />}
               >
                 <IntlText path='navigation.qa' />
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem value='oss'>
-              <NavigationMenuTrigger className='text-foreground hover:bg-muted'>
+              <NavigationMenuTrigger className='text-foreground hover:bg-muted max-[1280px]:px-2'>
                 <IntlText path='navigation.openSource' />
               </NavigationMenuTrigger>
               <NavigationMenuContent className='w-[580px]'>
@@ -400,6 +408,7 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
             aria-label={intl.formatMessage({ id: 'label.themeChange' })}
             className='size-10 rounded-full bg-muted text-foreground hover:bg-secondary'
           />
+          <DesktopAccount account={account} />
         </div>
       </div>
     </header>

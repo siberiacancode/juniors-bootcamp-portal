@@ -62,6 +62,7 @@
   "page.projects.galleryLabel": "Галерея проектов учеников",
   "page.projects.empty.title": "Проекты не найдены",
   "page.projects.empty.description": "Попробуйте выбрать другое задание или стек.",
+  "page.profile.projectCount": "{count, plural, one {# проект} few {# проекта} many {# проектов} other {# проекта}}",
 
   "page.home.metadata.title": "JUNIORS BOOTCAMP — бесплатный развивающий контент для начинающих айтишников",
   "page.home.metadata.description": "Платформа для практики, где вы проходите задания, максимально приближенные к реальным рабочим сценариям, и постепенно прокачиваете навыки через опыт",

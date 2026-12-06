@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { DynamicCookieConsent, Footer, Header } from './_components/layout';
 import { ThemeScript } from './_scripts';
 import { Provider } from './provider';
+import { SiteChrome } from './SiteChrome';
 
 import './globals.css';
 
@@ -67,9 +68,9 @@ const RootLayout = async ({ children }: Readonly<RootLayoutProps>) => (
     </head>
     <body className='flex min-h-screen flex-col overflow-x-hidden'>
       <Provider intl={{ locale: intl.locale, messages: intl.messages }}>
-        <Header />
-        <div className='flex flex-1 flex-col'>{children}</div>
-        <Footer />
+        <SiteChrome footer={<Footer />} header={<Header />}>
+          {children}
+        </SiteChrome>
         <DynamicCookieConsent />
       </Provider>
     </body>

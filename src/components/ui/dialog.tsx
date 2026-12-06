@@ -34,11 +34,12 @@ const DialogOverlay = ({ className, ...props }: DialogPrimitive.Backdrop.Props) 
 const DialogContent = ({
   children,
   className,
+  overlayClassName,
   showCloseButton = true,
   ...props
-}: DialogPrimitive.Popup.Props & { showCloseButton?: boolean }) => (
+}: DialogPrimitive.Popup.Props & { overlayClassName?: string; showCloseButton?: boolean }) => (
   <DialogPortal>
-    <DialogOverlay />
+    <DialogOverlay className={overlayClassName} />
     <DialogPrimitive.Popup
       className={cn(
         'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-1/2 gap-4 rounded-20 bg-background p-4 text-[14px]/5.5 text-foreground ring-1 ring-border-soft outline-none sm:max-w-sm',

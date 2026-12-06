@@ -1,5 +1,7 @@
 'use client';
 
+import type { RefObject } from 'react';
+
 import { useDisclosure } from '@siberiacancode/reactuse';
 import {
   ArrowRightIcon,
@@ -8,6 +10,7 @@ import {
   LayersIcon,
   Loader2Icon,
   LoaderIcon,
+  LogOutIcon,
   MenuIcon,
   XIcon
 } from 'lucide-react';
@@ -24,6 +27,7 @@ import {
   VideoGameIcon
 } from '@/components/icons';
 import {
+  Button,
   Dialog,
   DialogClose,
   DialogContent,
@@ -39,6 +43,10 @@ import {
 } from '@/components/ui';
 import { LINKS } from '@/constants';
 import { IntlText } from '@/intl';
+
+import type { HeaderAccount } from '../Account/HeaderAccount';
+
+import { MobileAccount } from '../Account/MobileAccount';
 
 // import { Search } from '../Search/Search';
 
@@ -62,7 +70,13 @@ const ThemeButton = dynamic(
   }
 );
 
-export const MobileHeader = () => {
+interface MobileHeaderProps {
+  account: HeaderAccount;
+  isLoginOpen: boolean;
+  menuTriggerRef: RefObject<HTMLButtonElement | null>;
+}
+
+export const MobileHeader = ({ account, isLoginOpen, menuTriggerRef }: MobileHeaderProps) => {
   const intl = useIntl();
   const menu = useDisclosure();
 
@@ -82,6 +96,7 @@ export const MobileHeader = () => {
             className='size-10 rounded-full bg-muted text-foreground hover:bg-secondary'
           />
           <DialogTrigger
+            ref={menuTriggerRef}
             aria-expanded={menu.opened}
             aria-label={intl.formatMessage({ id: 'label.menuOpen' })}
             className='flex size-10 items-center justify-center rounded-full bg-muted text-foreground'
@@ -90,7 +105,9 @@ export const MobileHeader = () => {
           </DialogTrigger>
         </div>
         <DialogContent
-          className='inset-0 top-0 left-0 flex h-dvh max-w-none translate-0 flex-col gap-0 overflow-hidden rounded-none border-0 p-0 ring-0 sm:max-w-none'
+          className='inset-0 top-0 left-0 z-60 flex h-dvh max-w-none translate-0 flex-col gap-0 overflow-hidden rounded-none border-0 p-0 ring-0 sm:max-w-none'
+          finalFocus={!isLoginOpen}
+          overlayClassName='z-60'
           showCloseButton={false}
         >
           <DialogTitle className='sr-only'>
@@ -122,6 +139,15 @@ export const MobileHeader = () => {
             aria-label={intl.formatMessage({ id: 'navigationMenu.title' })}
             className='flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-3'
           >
+            <MobileAccount
+              account={account}
+              onClose={menu.close}
+              onLogin={() => {
+                if (!menuTriggerRef.current) return;
+                menu.close();
+                account.onLogin(menuTriggerRef.current);
+              }}
+            />
             <div className='px-2 pt-2 pb-1 text-[12px]/4 tracking-wide text-muted-fg'>
               <IntlText path='navigation.tasks' />
             </div>
@@ -278,6 +304,21 @@ export const MobileHeader = () => {
               <IntlText path='navigation.openSource' />
               <ArrowRightIcon size={16} />
             </NavigationMenuAction>
+            {account.user ? (
+              <Button
+                className='mt-3 justify-start text-(--color-red-700) focus-visible:ring-foreground dark:text-danger'
+                disabled={account.isLoggingOut}
+                type='button'
+                variant='ghost'
+                onClick={() => {
+                  menu.close();
+                  account.onLogout();
+                }}
+              >
+                <LogOutIcon aria-hidden='true' />
+                Выйти
+              </Button>
+            ) : null}
           </nav>
         </DialogContent>
       </Dialog>

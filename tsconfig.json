@@ -9,6 +9,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@/generated/*": ["./generated/*"],
+      "@/tmp/*": ["./tmp/*"],
       "@/app/*": ["./app/*"],
       "@/public/*": ["./public/*"],
       "@/.source/*": ["./.source/*"]

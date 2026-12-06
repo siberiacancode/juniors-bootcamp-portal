@@ -8,6 +8,7 @@
     "start": "next start",
     "content:generate": "fumadocs-mdx",
     "api:generate": "apicraft generate",
+    "mock": "mock-config-server",
     "sync:projects": "bun run scripts/sync-projects.ts",
     "sync:content": "node --env-file-if-exists=.env.local scripts/sync-content.ts",
     "lint": "eslint . --fix",
