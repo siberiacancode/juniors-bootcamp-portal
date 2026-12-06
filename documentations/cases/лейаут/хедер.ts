@@ -1,5 +1,7 @@
 import { createPreconditions, createTestCases } from '@siberiacancode/autotest';
 
+import { accountPreconditions } from '../preconditions';
+
 const headerPreconditions = createPreconditions({
   home: { action: 'Открыть главную страницу /.' },
   search: { action: 'Открыть / и нажать кнопку поиска в хедере.' }
@@ -181,6 +183,214 @@ export const cases = createTestCases([
           'Ввести запрос с несколькими результатами, выбрать результат стрелками и нажать Enter.',
         expected: [
           'Стрелки меняют выбранный результат; Enter открывает выбранную страницу или раздел.'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Гость. Десктоп',
+    priority: 'Medium',
+    state: 'NotReady',
+    preconditions: [headerPreconditions.home],
+    steps: [
+      {
+        action: 'При ширине 1440 и 1024 px проверить хедер в светлой и тёмной темах.',
+        expected: ['В области аккаунта видна кнопка «Войти».']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Гость. Мобилка',
+    priority: 'Medium',
+    state: 'NotReady',
+    preconditions: [headerPreconditions.home],
+    steps: [
+      {
+        action: 'При ширине 390 px открыть бургер и проверить меню в обеих темах.',
+        expected: ['Действие «Войти» видно внутри меню.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Дизайн. Десктоп',
+    priority: 'Low',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action: 'При ширине 1440 и 1024 px открыть меню аккаунта в обеих темах.',
+        expected: [
+          'Триггером служит аватар 40 px. Состав и расположение меню соответствуют .ai/inputs/user-account-flow/01-header/header-user-menu.png.'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Дизайн. Мобилка',
+    priority: 'Low',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action: 'При ширине 390 px открыть бургер в обеих темах и прокрутить меню.',
+        expected: [
+          'Карточка с аватаром и кнопкой настроек стоит первой, «Выйти» завершает прокручиваемый список. Состав соответствует .ai/inputs/user-account-flow/01-header/header-user-mobile.png.'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Данные',
+    priority: 'Medium',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action:
+          'Открыть область аккаунта и сопоставить её с текущим пользователем из GET /auth/me.',
+        expected: ['В области аккаунта показаны его аватар и @ник.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Проверка сессии',
+    priority: 'Medium',
+    state: 'NotReady',
+    steps: [
+      {
+        action: 'Задержать ответ GET /auth/me и открыть главную страницу.',
+        expected: ['До ответа видна нейтральная область аккаунта.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Истечение сессии',
+    priority: 'High',
+    state: 'NotReady',
+    steps: [
+      {
+        action: 'Открыть главную после истечения ранее выданной мок-сессии.',
+        expected: ['GET /auth/me возвращает 401. Хедер предлагает «Войти».']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Повтор проверки сессии',
+    priority: 'High',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession],
+    steps: [
+      {
+        action: 'Открыть главную при временной ошибке GET /auth/me.',
+        expected: ['Хедер сообщает о недоступности сервиса и предлагает повторить проверку.']
+      },
+      {
+        action: 'Восстановить ответ сервиса и повторить проверку.',
+        expected: ['Появляется область аккаунта владельца.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Открытие входа',
+    priority: 'High',
+    state: 'NotReady',
+    preconditions: [headerPreconditions.home],
+    steps: [
+      {
+        action: 'Нажать «Войти» в десктопном хедере или в мобильном меню.',
+        expected: ['На текущей странице открывается окно входа.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. «Профиль»',
+    priority: 'High',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action:
+          'Открыть меню аккаунта и выбрать «Профиль». На мобильном выбрать карточку пользователя.',
+        expected: ['Меню закрывается и открывается /u/<ник> текущего пользователя.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. «Мои проекты»',
+    priority: 'Medium',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action: 'На десктопе выбрать «Мои проекты» в меню аккаунта.',
+        expected: ['Меню закрывается и открывается /u/<ник>#projects текущего пользователя.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. «Настройки»',
+    priority: 'High',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action: 'Выбрать «Настройки» в десктопном меню или кнопку настроек в мобильной карточке.',
+        expected: ['Меню закрывается и открывается /settings.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Меню. Escape',
+    priority: 'Medium',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action:
+          'На десктопе с клавиатуры открыть меню аккаунта, переместить фокус по пунктам и нажать Escape.',
+        expected: [
+          'Пункты доступны с клавиатуры. Меню закрывается, фокус возвращается к кнопке с аватаром.'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Меню. Клик снаружи',
+    priority: 'Medium',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession, headerPreconditions.home],
+    steps: [
+      {
+        action: 'На десктопе открыть меню аккаунта и нажать за его пределами.',
+        expected: ['Меню закрывается.']
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Выход из своего профиля',
+    priority: 'High',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession],
+    steps: [
+      {
+        action:
+          'Открыть свой профиль с проектом на проверке и выбрать «Выйти» в хедере. Проверить ответ, cookie и данные аккаунта в клиентском кеше.',
+        expected: [
+          'POST /auth/logout возвращает 204, cookie сессии и данные владельца в кеше очищены. Хедер предлагает «Войти». Профиль переключается на публичный вид, проект на проверке и действия владельца скрыты.'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'Хедер. Аккаунт. Выход из настроек',
+    priority: 'High',
+    state: 'NotReady',
+    preconditions: [accountPreconditions.ownerSession],
+    steps: [
+      {
+        action: 'Открыть /settings и выбрать «Выйти» в хедере.',
+        expected: [
+          'Портал открывает /login. Повторное открытие /settings без входа ведёт на /login.'
         ]
       }
     ]

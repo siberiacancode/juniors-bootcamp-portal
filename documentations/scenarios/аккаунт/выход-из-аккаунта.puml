@@ -1,0 +1,26 @@
+@startuml
+title Выход из аккаунта
+
+actor "Пользователь" as User
+participant "Портал" as Portal
+participant "Сервис аккаунта" as Service
+
+note over Portal, Service
+  POST /auth/logout доступен в сервисе.
+  Переходы и обновление интерфейса описывают целевой сценарий портала.
+end note
+
+User -> Portal: Нажимает «Выйти» в хедере
+Portal -> Service: POST /auth/logout
+Service --> Portal: 204, сессия завершена и cookie очищена
+Portal -> Portal: Удаляет данные сессии и владельца из клиентского кеша
+
+alt Открыты настройки
+  Portal --> User: Открывает /login
+else Открыт профиль
+  Portal --> User: Показывает публичный вид профиля
+else Открыта другая страница
+  Portal --> User: Показывает «Войти» в хедере
+end
+
+@enduml

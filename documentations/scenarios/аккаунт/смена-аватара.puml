@@ -1,0 +1,20 @@
+@startuml
+title Смена аватара
+
+actor "Владелец аккаунта" as Owner
+participant "Настройки портала" as Settings
+participant "Мок-сервис аккаунта" as Mock
+
+note over Settings, Mock: Целевой сценарий демо
+
+Owner -> Settings: Открывает окно смены аватара
+Settings --> Owner: Показывает предпросмотр и допустимые варианты
+Owner -> Settings: Выбирает букву ника или лицо Джуни
+Settings --> Owner: Обновляет предпросмотр
+Owner -> Settings: Сохраняет выбор
+Settings -> Mock: Передаёт выбранный вариант
+Mock -> Mock: Проверяет сессию и допустимость варианта
+Mock --> Settings: Аватар сохранён
+Settings --> Owner: Показывает тот же аватар в настройках, профиле и хедере
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+title Вход через GitHub
+
+actor "Посетитель" as Visitor
+participant "Портал" as Portal
+participant "Мок-сервис аккаунта" as Mock
+
+note over Portal, Mock: Целевой сценарий демо
+
+alt Вход из хедера
+  Visitor -> Portal: Нажимает «Войти» на текущей странице
+  Portal --> Visitor: Открывает окно или нижнюю шторку
+else Прямой вход
+  Visitor -> Portal: Открывает /login
+  Portal --> Visitor: Показывает страницу входа
+else Вход для доступа к настройкам
+  Visitor -> Portal: Открывает /settings без сессии
+  Portal --> Visitor: Открывает /login и сохраняет /settings для возврата
+end
+
+Visitor -> Portal: Нажимает «Войти через GitHub»
+Portal -> Mock: Начинает вход переходом браузера через GET /auth/github
+
+alt Вход подтверждён
+  opt Первый вход
+    Mock -> Mock: Создаёт аккаунт и назначает допустимый уникальный ник
+  end
+  Mock --> Portal: Возвращает браузер на портал с cookie сессии
+  Portal -> Mock: GET /auth/me
+  Mock --> Portal: Текущий пользователь
+  alt Сохранён адрес исходной страницы или настроек
+    Portal --> Visitor: Однократно открывает сохранённый внутренний адрес
+  else Прямой вход
+    Portal --> Visitor: Открывает /u/<ник>
+  end
+else Отмена или ошибка в демо
+  Mock --> Portal: Результат входа
+  Portal --> Visitor: Показывает сообщение и «Попробовать снова»
+end
+
+note over Portal
+  В живом режиме успешный callback ведёт на FRONTEND_URL.
+  Возврат при отказе или ошибке, передача cookie и выдача
+  допустимого уникального ника требуют проверки при подключении.
+end note
+
+@enduml

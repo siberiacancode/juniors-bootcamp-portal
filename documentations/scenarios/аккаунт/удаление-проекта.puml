@@ -1,0 +1,28 @@
+@startuml
+title Удаление проекта из профиля
+
+actor "Владелец профиля" as Owner
+participant "Портал" as Portal
+participant "Мок-сервис аккаунта" as Mock
+
+note over Portal, Mock: Целевой сценарий демо
+
+Owner -> Portal: Выбирает «Удалить проект» в меню своей карточки
+Portal --> Owner: Открывает диалог подтверждения
+alt Владелец подтверждает
+  Owner -> Portal: Подтверждает удаление
+  Portal -> Mock: Запрашивает удаление по ID проекта
+  Mock -> Mock: Проверяет право владельца
+  alt Удаление успешно
+    Mock --> Portal: Проект удалён
+    Portal --> Owner: Убирает карточку из профиля
+  else Удаление отклонено или произошёл сбой
+    Mock --> Portal: Ошибка
+    Portal --> Owner: Сохраняет карточку
+  end
+else Владелец отменяет
+  Owner -> Portal: Отменяет удаление
+  Portal --> Owner: Закрывает диалог и сохраняет карточку
+end
+
+@enduml

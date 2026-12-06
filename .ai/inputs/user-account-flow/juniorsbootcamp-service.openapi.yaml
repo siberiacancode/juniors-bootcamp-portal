@@ -1,0 +1,1675 @@
+openapi: 3.1.0
+paths:
+  /auth/telegram:
+    get:
+      description: When the provider is disabled, the route remains registered and
+        returns a local error without contacting the provider.
+      operationId: AuthController_startTelegram
+      parameters: []
+      responses:
+        '302':
+          description: Redirect to Telegram
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                format: uri
+              description: Telegram authorization URL
+            Set-Cookie:
+              description: Sets the temporary login transaction cookie for the callback
+              required: true
+              schema:
+                type: string
+        '503':
+          description: Telegram login is disabled by configuration or temporarily
+            unavailable. Returns JSON without a redirect or a transaction
+            cookie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+      security:
+        - {}
+      summary: Start Telegram login
+      tags:
+        - Authentication
+  /auth/telegram/callback:
+    get:
+      description: "Browser redirect from Telegram. The protected transaction selects
+        login or account linking. Query parameters cannot change its purpose.
+        Login creates a local session and redirects to FRONTEND_URL. Linking
+        requires the same active session before and after provider verification,
+        creates neither users nor sessions, and leaves the session cookie
+        unchanged. A recognized link transaction redirects to FRONTEND_URL with
+        link=success|merge_required|error and provider=telegram. A verified
+        identity owned by another eligible non-ADMIN user creates or atomically
+        replaces a five-minute proposal for the current session. The frontend
+        retrieves it with GET /auth/identities/merge and asks for separate
+        confirmation. Link errors add
+        reason=merge_forbidden|merge_conflict|provider_already_linked|session_c\
+        hanged|cancelled|invalid_transaction|verification_failed|unavailable|in\
+        ternal_error. Success and merge_required remove any prior reason. Other
+        configured query parameters and the fragment are preserved. The API adds
+        no user IDs, proposal IDs, tokens or personal data. Expired or replayed
+        recognized link transactions redirect with invalid_transaction. Missing,
+        corrupt, unknown or other-provider transactions return JSON 400. Every
+        response clears the temporary transaction cookie and uses Cache-Control:
+        no-store and Referrer-Policy: no-referrer. When the provider is
+        disabled, the route validates the callback locally. If the callback
+        reaches the provider availability check, login returns JSON 503 and
+        linking redirects with link=error and reason=unavailable. The API makes
+        no request to a disabled provider and creates no session or identity.
+        Link start and callback must reach the same API instance. Persisted
+        merge proposals work across API instances and restarts."
+      operationId: AuthController_completeTelegram
+      parameters:
+        - name: state
+          required: true
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: State returned by the provider. Must match the protected transaction.
+        - name: code
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Authorization code. Required on success and omitted on provider
+            error.
+        - name: error
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Error returned by the provider in place of an authorization code.
+      responses:
+        '302':
+          description: Login creates a session. Linking reports success, merge_required or
+            error in frontend query parameters and leaves the session unchanged.
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                format: uri
+              description: Configured frontend URL
+            Set-Cookie:
+              description: Clears the temporary transaction cookie. Only ordinary login also
+                sets the session cookie.
+              required: true
+              schema:
+                type: string
+        '400':
+          description: Unrecognized transaction or invalid or expired login callback
+          headers:
+            Set-Cookie:
+              description: Clears the temporary transaction cookie.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '401':
+          description: Telegram credentials could not be verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: Telegram login was declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: The login callback reached the availability check with Telegram
+            disabled, or Telegram or authentication storage is temporarily
+            unavailable. Linking reports provider unavailability with a 302
+            redirect.
+          headers:
+            Set-Cookie:
+              description: Clears the temporary transaction cookie.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+              examples:
+                disabled:
+                  summary: Telegram is disabled
+                  value:
+                    statusCode: 503
+                    message: Telegram login is not configured
+                    error: Service Unavailable
+                provider:
+                  summary: Telegram is unavailable
+                  value:
+                    statusCode: 503
+                    message: Telegram login is temporarily unavailable
+                    error: Service Unavailable
+                storage:
+                  summary: Authentication storage is unavailable
+                  value:
+                    statusCode: 503
+                    message: Authentication storage is unavailable
+      security:
+        - telegramTransaction: []
+      summary: Handle Telegram callback
+      tags:
+        - Authentication
+  /auth/vk:
+    get:
+      description: When the provider is disabled, the route remains registered and
+        returns a local error without contacting the provider.
+      operationId: AuthController_startVk
+      parameters: []
+      responses:
+        '302':
+          description: Redirect to VK ID
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                format: uri
+              description: VK ID authorization URL
+            Set-Cookie:
+              description: Sets the temporary login transaction cookie for the callback
+              required: true
+              schema:
+                type: string
+        '503':
+          description: VK ID login is disabled by configuration or temporarily
+            unavailable. Returns JSON without a redirect or a transaction
+            cookie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+      security:
+        - {}
+      summary: Start VK ID login
+      tags:
+        - Authentication
+  /auth/vk/callback:
+    get:
+      description: "Browser redirect from VK ID. The protected transaction selects
+        login or account linking. Query parameters cannot change its purpose.
+        Login creates a local session and redirects to FRONTEND_URL. Linking
+        requires the same active session before and after provider verification,
+        creates neither users nor sessions, and leaves the session cookie
+        unchanged. A recognized link transaction redirects to FRONTEND_URL with
+        link=success|merge_required|error and provider=vk. A verified identity
+        owned by another eligible non-ADMIN user creates or atomically replaces
+        a five-minute proposal for the current session. The frontend retrieves
+        it with GET /auth/identities/merge and asks for separate confirmation.
+        Link errors add
+        reason=merge_forbidden|merge_conflict|provider_already_linked|session_c\
+        hanged|cancelled|invalid_transaction|verification_failed|unavailable|in\
+        ternal_error. Success and merge_required remove any prior reason. Other
+        configured query parameters and the fragment are preserved. The API adds
+        no user IDs, proposal IDs, tokens or personal data. Expired or replayed
+        recognized link transactions redirect with invalid_transaction. Missing,
+        corrupt, unknown or other-provider transactions return JSON 400. Every
+        response clears the temporary transaction cookie and uses Cache-Control:
+        no-store and Referrer-Policy: no-referrer. When the provider is
+        disabled, the route validates the callback locally. If the callback
+        reaches the provider availability check, login returns JSON 503 and
+        linking redirects with link=error and reason=unavailable. The API makes
+        no request to a disabled provider and creates no session or identity.
+        Link start and callback must reach the same API instance. Persisted
+        merge proposals work across API instances and restarts."
+      operationId: AuthController_completeVk
+      parameters:
+        - name: device_id
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Device identifier returned by VK ID. Required on success alongside
+            code.
+        - name: state
+          required: true
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: State returned by the provider. Must match the protected transaction.
+        - name: code
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Authorization code. Required on success and omitted on provider
+            error.
+        - name: error
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Error returned by the provider in place of an authorization code.
+      responses:
+        '302':
+          description: Login creates a session. Linking reports success, merge_required or
+            error in frontend query parameters and leaves the session unchanged.
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                format: uri
+              description: Configured frontend URL
+            Set-Cookie:
+              description: Clears the temporary transaction cookie. Only ordinary login also
+                sets the session cookie.
+              required: true
+              schema:
+                type: string
+        '400':
+          description: Unrecognized transaction or invalid or expired login callback
+          headers:
+            Set-Cookie:
+              description: Clears the temporary transaction cookie.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '401':
+          description: VK ID credentials could not be verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: VK ID login was declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '502':
+          description: Invalid response from VK ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '503':
+          description: The login callback reached the availability check with VK ID
+            disabled, or VK ID or authentication storage is temporarily
+            unavailable. Linking reports provider unavailability with a 302
+            redirect.
+          headers:
+            Set-Cookie:
+              description: Clears the temporary transaction cookie.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+              examples:
+                disabled:
+                  summary: VK ID is disabled
+                  value:
+                    statusCode: 503
+                    message: VK ID login is unavailable
+                    error: Service Unavailable
+                provider:
+                  summary: VK ID is unavailable
+                  value:
+                    statusCode: 503
+                    message: VK ID login is temporarily unavailable
+                    error: Service Unavailable
+                storage:
+                  summary: Authentication storage is unavailable
+                  value:
+                    statusCode: 503
+                    message: Authentication storage is unavailable
+      security:
+        - vkTransaction: []
+      summary: Handle VK ID callback
+      tags:
+        - Authentication
+  /auth/github:
+    get:
+      operationId: AuthController_startGitHub
+      parameters: []
+      responses:
+        '302':
+          description: Redirect to GitHub
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                format: uri
+              description: GitHub authorization URL
+            Set-Cookie:
+              description: Sets the temporary transaction cookie for 300 seconds with
+                HttpOnly, SameSite=Lax and Path=/. The HTTPS cookie also has
+                Secure.
+              required: true
+              schema:
+                type: string
+        '503':
+          description: GitHub login is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+      security:
+        - {}
+      summary: Start GitHub login
+      tags:
+        - Authentication
+  /auth/github/callback:
+    get:
+      description: "Browser redirect from GitHub. The protected transaction selects
+        login or account linking. Query parameters cannot change its purpose.
+        Requires one matching state and exactly one code or error. Login creates
+        a local session and redirects to FRONTEND_URL. Linking requires the same
+        active session before and after provider verification, creates neither
+        users nor sessions, and leaves the session cookie unchanged. A
+        recognized link transaction redirects to FRONTEND_URL with
+        link=success|merge_required|error and provider=github. A verified
+        identity owned by another eligible non-ADMIN user creates or atomically
+        replaces a five-minute proposal for the current session. The frontend
+        retrieves it with GET /auth/identities/merge and asks for separate
+        confirmation. Link errors add
+        reason=merge_forbidden|merge_conflict|provider_already_linked|session_c\
+        hanged|cancelled|invalid_transaction|verification_failed|unavailable|in\
+        ternal_error. Success and merge_required remove any prior reason. Other
+        configured query parameters and the fragment are preserved. The API adds
+        no user IDs, proposal IDs, tokens or personal data. Expired or replayed
+        recognized link transactions redirect with invalid_transaction. Missing,
+        corrupt, unknown or other-provider transactions return JSON 400. Every
+        response clears the temporary transaction cookie and uses Cache-Control:
+        no-store and Referrer-Policy: no-referrer. GitHub OAuth start and
+        callback must reach the same API instance. Persisted merge proposals
+        work across API instances and restarts."
+      operationId: AuthController_completeGitHub
+      parameters:
+        - name: state
+          required: true
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: State returned by the provider. Must match the protected transaction.
+        - name: code
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Authorization code. Required on success and omitted on provider
+            error.
+        - name: error
+          required: false
+          in: query
+          schema:
+            type: string
+            minLength: 1
+          description: Error returned by the provider in place of an authorization code.
+      responses:
+        '302':
+          description: Login creates a session. Linking reports success, merge_required or
+            error in frontend query parameters and leaves the session unchanged.
+          headers:
+            Location:
+              required: true
+              schema:
+                type: string
+                format: uri
+              description: Configured frontend URL
+            Set-Cookie:
+              description: Clears the temporary transaction cookie. Only ordinary login also
+                sets the session cookie.
+              required: true
+              schema:
+                type: string
+        '400':
+          description: Unrecognized transaction or invalid or expired login callback
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '401':
+          description: GitHub credentials could not be verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: GitHub login was declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: GitHub rejected the OAuth app configuration or an internal error
+            occurred
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+        '502':
+          description: Invalid response from GitHub
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '503':
+          description: GitHub or authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+              examples:
+                provider:
+                  summary: GitHub is unavailable
+                  value:
+                    statusCode: 503
+                    message: GitHub login is temporarily unavailable
+                    error: Service Unavailable
+                storage:
+                  summary: Authentication storage is unavailable
+                  value:
+                    statusCode: 503
+                    message: Authentication storage is unavailable
+      security:
+        - githubTransaction: []
+      summary: Handle GitHub callback
+      tags:
+        - Authentication
+  /auth/me:
+    get:
+      operationId: AuthController_me
+      parameters: []
+      responses:
+        '200':
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: Authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: Get current user
+      tags:
+        - Authentication
+  /auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters:
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      responses:
+        '204':
+          description: Current session revoked and cookie cleared
+          headers:
+            Set-Cookie:
+              description: Clears the session cookie
+              required: true
+              schema:
+                type: string
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: Request origin is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: Authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: Log out
+      tags:
+        - Authentication
+  /auth/sessions:
+    get:
+      operationId: AuthController_listSessions
+      parameters: []
+      responses:
+        '200':
+          description: Active sessions of the current user, ordered by creation time
+            (newest first)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionList'
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: Authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: List active sessions
+      tags:
+        - Authentication
+  /auth/sessions/{id}:
+    delete:
+      operationId: AuthController_revokeSession
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            $ref: '#/components/schemas/SessionId'
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      responses:
+        '204':
+          description: Session revoked
+          headers:
+            Set-Cookie:
+              description: Clears the session cookie only when the current session is revoked
+              schema:
+                type: string
+        '400':
+          description: Invalid session ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidSessionIdError'
+              example:
+                statusCode: 400
+                message:
+                  - Invalid UUID
+                error: Bad Request
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: Request origin is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '404':
+          description: Active session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: Authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: Revoke session
+      tags:
+        - Authentication
+  /auth/identities:
+    get:
+      operationId: AuthController_listIdentities
+      parameters: []
+      responses:
+        '200':
+          description: Own login identities in TELEGRAM, VK, GITHUB order. Only provider,
+            providerId, name, username and avatar are returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdentityList'
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: Authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: List linked identities
+      tags:
+        - Authentication
+  /auth/identities/link/telegram:
+    post:
+      description: 'Start Telegram account linking with a current session and trusted
+        API or frontend Origin. A session created through GitHub can use this
+        endpoint. When the provider is disabled, this route still checks the
+        session (401), Origin (403) and existing link (409) in that order before
+        returning 503 locally. The server supplies the user and return URL. Open
+        authorizationUrl in the browser. The provider callback reports the
+        result. The protected transaction binds purpose, provider, state, PKCE
+        verifier, user, session and five-minute expiry, plus an OIDC nonce.
+        Start and callback must reach the same API instance. Responses use
+        Cache-Control: no-store and Referrer-Policy: no-referrer.'
+      operationId: AuthController_linkTelegram
+      parameters:
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      responses:
+        '200':
+          description: Telegram authorization URL
+          headers:
+            Set-Cookie:
+              description: Sets the HttpOnly, SameSite=Lax, Path=/ transaction cookie for 300
+                seconds without Domain. Secure on HTTPS. The session cookie is
+                unchanged.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationUrl'
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: Request origin is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '409':
+          description: Provider is already linked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+              example:
+                statusCode: 409
+                message: Provider is already linked
+                error: Conflict
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: >-
+            Authentication storage is unavailable
+
+
+            Linking through Telegram is disabled by configuration or temporarily
+            unavailable. Returns JSON without authorizationUrl or a transaction
+            cookie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: Link Telegram account
+      tags:
+        - Authentication
+  /auth/identities/link/vk:
+    post:
+      description: 'Start VK ID account linking with a current session and trusted API
+        or frontend Origin. A session created through GitHub can use this
+        endpoint. When the provider is disabled, this route still checks the
+        session (401), Origin (403) and existing link (409) in that order before
+        returning 503 locally. The server supplies the user and return URL. Open
+        authorizationUrl in the browser. The provider callback reports the
+        result. The protected transaction binds purpose, provider, state, PKCE
+        verifier, user, session and five-minute expiry. Start and callback must
+        reach the same API instance. Responses use Cache-Control: no-store and
+        Referrer-Policy: no-referrer.'
+      operationId: AuthController_linkVk
+      parameters:
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      responses:
+        '200':
+          description: VK ID authorization URL
+          headers:
+            Set-Cookie:
+              description: Sets the HttpOnly, SameSite=Lax, Path=/ transaction cookie for 300
+                seconds without Domain. Secure on HTTPS. The session cookie is
+                unchanged.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationUrl'
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: Request origin is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '409':
+          description: Provider is already linked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+              example:
+                statusCode: 409
+                message: Provider is already linked
+                error: Conflict
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: >-
+            Authentication storage is unavailable
+
+
+            Linking through VK ID is disabled by configuration or temporarily
+            unavailable. Returns JSON without authorizationUrl or a transaction
+            cookie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: Link VK ID account
+      tags:
+        - Authentication
+  /auth/identities/link/github:
+    post:
+      description: 'Start GitHub account linking with a current session and trusted
+        API or frontend Origin. The GitHub authorization URL includes
+        prompt=select_account and an empty scope. The server supplies the user
+        and return URL. Open authorizationUrl in the browser. The provider
+        callback reports the result. The protected transaction binds purpose,
+        provider, state, PKCE verifier, user, session and five-minute expiry.
+        Start and callback must reach the same API instance. Responses use
+        Cache-Control: no-store and Referrer-Policy: no-referrer.'
+      operationId: AuthController_linkGitHub
+      parameters:
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      responses:
+        '200':
+          description: GitHub authorization URL
+          headers:
+            Set-Cookie:
+              description: Sets the HttpOnly, SameSite=Lax, Path=/ transaction cookie for 300
+                seconds without Domain. Secure on HTTPS. The session cookie is
+                unchanged.
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationUrl'
+        '401':
+          description: A valid session is required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '403':
+          description: Request origin is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+        '409':
+          description: Provider is already linked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HttpError'
+              example:
+                statusCode: 409
+                message: Provider is already linked
+                error: Conflict
+        '500':
+          description: Internal server error while processing the request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+              example:
+                statusCode: 500
+                message: Authentication storage error
+        '503':
+          description: |-
+            Authentication storage is unavailable
+
+            GitHub or authentication storage is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+      security:
+        - session: []
+      summary: Link GitHub account
+      tags:
+        - Authentication
+  /auth/identities/merge:
+    get:
+      description: Get the current session’s pending proposal after checking
+        ownership, expiry, both roles and all identities of both users. The
+        response exposes the stored profiles and each participant’s providers in
+        TELEGRAM, VK, GITHUB order. Another session, including one belonging to
+        the same user, cannot read the proposal.
+      operationId: AuthController_getIdentityMerge
+      parameters: []
+      responses:
+        '200':
+          description: Pending merge proposal; expires five minutes after creation
+          headers: &a1
+            Cache-Control:
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Referrer-Policy:
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-referrer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergePreview'
+        '401':
+          description: A valid current session token is required
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 401
+                message: A valid current session token is required
+                code: unauthorized
+        '403':
+          description: Either participant has the ADMIN role
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 403
+                message: Either participant has the ADMIN role
+                code: merge_forbidden
+        '404':
+          description: No matching proposal belongs to this session and user
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 404
+                message: No matching proposal belongs to this session and user
+                code: merge_request_not_found
+        '409':
+          description: Identity ownership or providers conflict, or serialization retries
+            are exhausted; provider_already_linked when the target already owns
+            the verified provider
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 409
+                message: Identity ownership or providers conflict, or serialization retries are
+                  exhausted; provider_already_linked when the target already
+                  owns the verified provider
+                code: merge_conflict
+        '410':
+          description: 'merge_request_expired: the stored proposal has expired'
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+        '500':
+          description: Unexpected internal error
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 500
+                message: Unexpected internal error
+                code: internal_error
+        '503':
+          description: Authentication storage is unavailable
+          headers: *a1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+                code: storage_unavailable
+      security:
+        - session: []
+      summary: Get account merge proposal
+      tags:
+        - Authentication
+    post:
+      description: Confirm the exact proposal returned by GET. One Serializable
+        transaction rechecks the current token, both roles and all identities of
+        both users. It moves every source identity, deletes related proposals
+        and the source user with its sessions, then rotates only the current
+        session hash. The target keeps its profile and other sessions. At most
+        three transaction attempts are made on serialization conflicts. A
+        replaced, cancelled or consumed requestId cannot be reused.
+      operationId: AuthController_confirmIdentityMerge
+      parameters:
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeRequestId'
+      responses:
+        '204':
+          description: Accounts merged; current session token rotated after commit
+          headers:
+            Cache-Control: &a2
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Referrer-Policy: &a3
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-referrer
+            Set-Cookie:
+              description: Replaces the session token using the existing cookie name,
+                HttpOnly, SameSite=Lax, Path=/ and Secure on HTTPS. Expires
+                remains the original session expiry; no lifetime extension.
+              required: true
+              schema:
+                type: string
+        '400':
+          description: 'invalid_merge_request: requestId must be a UUID and the only JSON
+            body field'
+          headers: &a4
+            Cache-Control: *a2
+            Referrer-Policy: *a3
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+        '401':
+          description: A valid current session token is required
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 401
+                message: A valid current session token is required
+                code: unauthorized
+        '403':
+          description: >-
+            Either participant has the ADMIN role
+
+
+            origin_not_allowed: Origin is absent or untrusted; merge_forbidden:
+            either participant has the ADMIN role
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 403
+                message: Either participant has the ADMIN role
+                code: merge_forbidden
+        '404':
+          description: No matching proposal belongs to this session and user
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 404
+                message: No matching proposal belongs to this session and user
+                code: merge_request_not_found
+        '409':
+          description: Identity ownership or providers conflict, or serialization retries
+            are exhausted; provider_already_linked when the target already owns
+            the verified provider
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 409
+                message: Identity ownership or providers conflict, or serialization retries are
+                  exhausted; provider_already_linked when the target already
+                  owns the verified provider
+                code: merge_conflict
+        '410':
+          description: 'merge_request_expired: the stored proposal has expired'
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+        '500':
+          description: Unexpected internal error
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 500
+                message: Unexpected internal error
+                code: internal_error
+        '503':
+          description: Authentication storage is unavailable
+          headers: *a4
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+                code: storage_unavailable
+      security:
+        - session: []
+      summary: Confirm account merge
+      tags:
+        - Authentication
+    delete:
+      description: Delete the exact proposal belonging to the current session and
+        user, including an expired proposal. Users, identities, sessions and
+        cookies stay unchanged. Repeated cancellation or an old requestId
+        returns 404.
+      operationId: AuthController_cancelIdentityMerge
+      parameters:
+        - name: Origin
+          in: header
+          description: Configured frontend or API origin
+          required: true
+          schema:
+            type: string
+            format: uri
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeRequestId'
+      responses:
+        '204':
+          description: Merge proposal cancelled
+          headers: &a5
+            Cache-Control:
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Referrer-Policy:
+              required: true
+              schema:
+                type: string
+                enum:
+                  - no-referrer
+        '400':
+          description: 'invalid_merge_request: requestId must be a UUID and the only JSON
+            body field'
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+        '401':
+          description: A valid current session token is required
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 401
+                message: A valid current session token is required
+                code: unauthorized
+        '403':
+          description: >-
+            Either participant has the ADMIN role
+
+
+            origin_not_allowed: Origin is absent or untrusted; merge_forbidden:
+            either participant has the ADMIN role
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 403
+                message: Either participant has the ADMIN role
+                code: merge_forbidden
+        '404':
+          description: No matching proposal belongs to this session and user
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 404
+                message: No matching proposal belongs to this session and user
+                code: merge_request_not_found
+        '409':
+          description: Identity ownership or providers conflict, or serialization retries
+            are exhausted; provider_already_linked when the target already owns
+            the verified provider
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 409
+                message: Identity ownership or providers conflict, or serialization retries are
+                  exhausted; provider_already_linked when the target already
+                  owns the verified provider
+                code: merge_conflict
+        '500':
+          description: Unexpected internal error
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 500
+                message: Unexpected internal error
+                code: internal_error
+        '503':
+          description: Authentication storage is unavailable
+          headers: *a5
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeError'
+              example:
+                statusCode: 503
+                message: Authentication storage is unavailable
+                code: storage_unavailable
+      security:
+        - session: []
+      summary: Cancel account merge
+      tags:
+        - Authentication
+info:
+  title: Juniors Bootcamp API
+  description: '[OpenAPI JSON](/docs/openapi.json) | [OpenAPI YAML](/docs/openapi.yaml)'
+  version: '1.0'
+  contact: {}
+tags: []
+servers:
+  - url: /
+    description: Current server
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: __Host-sid
+    githubTransaction:
+      type: apiKey
+      in: cookie
+      name: __Host-github-oauth
+      description: Temporary login or link cookie issued by GET /auth/github or POST
+        /auth/identities/link/github
+    telegramTransaction:
+      type: apiKey
+      in: cookie
+      name: __Host-telegram-oidc
+      description: Temporary login or link cookie issued by GET /auth/telegram or POST
+        /auth/identities/link/telegram
+    vkTransaction:
+      type: apiKey
+      in: cookie
+      name: __Host-vk-oauth
+      description: Temporary login or link cookie issued by GET /auth/vk or POST
+        /auth/identities/link/vk
+  schemas:
+    HttpError:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        message:
+          type: string
+        error:
+          type: string
+      required:
+        - statusCode
+        - message
+        - error
+      additionalProperties: false
+    ErrorBody:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        message:
+          type: string
+      required:
+        - statusCode
+        - message
+      additionalProperties: false
+    AuthError:
+      anyOf:
+        - $ref: '#/components/schemas/HttpError'
+        - $ref: '#/components/schemas/ErrorBody'
+    CurrentUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        name:
+          type:
+            - string
+            - 'null'
+        username:
+          type:
+            - string
+            - 'null'
+        avatar:
+          type:
+            - string
+            - 'null'
+        role:
+          type: string
+          enum:
+            - USER
+            - ADMIN
+      required:
+        - id
+        - name
+        - username
+        - avatar
+        - role
+      additionalProperties: false
+    SessionList:
+      type: array
+      items:
+        $ref: '#/components/schemas/SessionListItem'
+    SessionListItem:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/SessionId'
+        createdAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+        expiresAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+        userAgent:
+          type:
+            - string
+            - 'null'
+      required:
+        - id
+        - createdAt
+        - expiresAt
+        - userAgent
+      additionalProperties: false
+    SessionId:
+      type: string
+      format: uuid
+      pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+    InvalidSessionIdError:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        message:
+          type: array
+          items:
+            type: string
+        error:
+          type: string
+      required:
+        - statusCode
+        - message
+        - error
+      additionalProperties: false
+    IdentityList:
+      type: array
+      items:
+        $ref: '#/components/schemas/IdentityListItem'
+    IdentityListItem:
+      type: object
+      properties:
+        provider:
+          type: string
+          enum:
+            - TELEGRAM
+            - VK
+            - GITHUB
+        providerId:
+          type: string
+        name:
+          type:
+            - string
+            - 'null'
+        username:
+          type:
+            - string
+            - 'null'
+        avatar:
+          type:
+            - string
+            - 'null'
+      required:
+        - provider
+        - providerId
+        - name
+        - username
+        - avatar
+      additionalProperties: false
+    AuthorizationUrl:
+      type: object
+      properties:
+        authorizationUrl:
+          type: string
+          format: uri
+      required:
+        - authorizationUrl
+      additionalProperties: false
+    MergePreview:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        expiresAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+        targetUser:
+          $ref: '#/components/schemas/MergeProfile'
+        sourceUser:
+          $ref: '#/components/schemas/MergeProfile'
+      required:
+        - id
+        - expiresAt
+        - targetUser
+        - sourceUser
+      additionalProperties: false
+    MergeProfile:
+      type: object
+      properties:
+        name:
+          type:
+            - string
+            - 'null'
+        username:
+          type:
+            - string
+            - 'null'
+        avatar:
+          type:
+            - string
+            - 'null'
+        providers:
+          type: array
+          items:
+            type: string
+            enum:
+              - TELEGRAM
+              - VK
+              - GITHUB
+      required:
+        - name
+        - username
+        - avatar
+        - providers
+      additionalProperties: false
+    MergeError:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        message:
+          anyOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+        error:
+          type: string
+        code:
+          type: string
+      required:
+        - statusCode
+        - message
+        - code
+      additionalProperties: false
+    MergeRequestId:
+      type: object
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+      required:
+        - requestId
+      additionalProperties: false
