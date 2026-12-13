@@ -1,0 +1,5 @@
+{
+  "title": "Сдача",
+  "defaultOpen": true,
+  "pages": ["checklist", "submit"]
+}

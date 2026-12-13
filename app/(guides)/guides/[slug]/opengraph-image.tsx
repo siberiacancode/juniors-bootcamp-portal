@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-import { getNunitoBold, getOGTemplateBase } from '@/og';
+import { getNunito, getOGTemplateBase } from '@/og';
 
 import { getGuideModule } from '../../_helpers';
 
@@ -16,7 +16,7 @@ const Image = async ({ params }: GuideOpenGraphImageProps) => {
   const title = (await getGuideModule(slug)).metadata.title;
 
   const src = await getOGTemplateBase('guide');
-  const nunito = await getNunitoBold();
+  const nunito = await getNunito(700);
 
   return new ImageResponse(
     <>

@@ -3,7 +3,7 @@
 import { parseAsStringLiteral, useQueryStates } from 'nuqs';
 import { useIntl } from 'react-intl';
 
-import type { Project, ProjectFramework, ProjectTask } from '@/types';
+import type { Project, ProjectFramework, TaskType } from '@/types';
 
 import { PROJECT_FRAMEWORKS } from '@/constants/projects';
 import { yandexMetrika } from '@/lib/yandex-metrika';
@@ -44,7 +44,7 @@ export const useGallerySection = (projects: Project[]) => {
   const onTaskChange = (value: string | null) => {
     if (value === null) return;
 
-    const task = value === 'all' ? null : (value as ProjectTask);
+    const task = value === 'all' ? null : (value as TaskType);
     setQueryParams({ task });
 
     if (!task) return;

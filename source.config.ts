@@ -7,7 +7,14 @@ import { z } from 'zod';
 import { remarkCodeGroup } from './src/markdown/plugins';
 import { REHYPE_SHIKI_OPTIONS } from './src/markdown/shiki';
 
-export const tasks = defineDocs({ dir: 'public/content/tasks' });
+export const tasks = defineDocs({
+  dir: 'public/content/tasks',
+  docs: {
+    schema: pageSchema.extend({
+      description: z.string().optional()
+    })
+  }
+});
 
 export const guides = defineDocs({
   dir: 'public/contents/guides',

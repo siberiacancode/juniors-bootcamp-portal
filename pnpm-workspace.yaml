@@ -8,5 +8,3 @@ allowBuilds:
   esbuild: true
   lefthook: true
   sharp: true
-minimumReleaseAgeExclude:
-  - '@siberiacancode/autotest@1.0.1'

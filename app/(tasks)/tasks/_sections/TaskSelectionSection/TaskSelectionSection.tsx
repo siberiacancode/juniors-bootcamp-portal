@@ -24,23 +24,25 @@ const TASK_MASCOTS = {
 
 export const TaskSelectionSection = () => {
   const intl = useIntl();
-  const [selectedTaskId, setSelectedTaskId] = useState<(typeof TASKS)[number]['id']>('games');
+  const [selectedTaskId, setSelectedTaskId] = useState<keyof typeof TASKS>('games');
+
+  const tasks = Object.values(TASKS);
 
   return (
     <section>
       <Tabs.Root
         value={selectedTaskId}
-        onValueChange={(value) => setSelectedTaskId(value as (typeof TASKS)[number]['id'])}
+        onValueChange={(value) => setSelectedTaskId(value as keyof typeof TASKS)}
       >
         <Tabs.List
-          aria-label='Выбор задания'
+          aria-label={intl.formatMessage({ id: 'label.taskSelection' })}
           className='mb-10 flex w-full justify-between gap-1 sm:mb-14 sm:justify-start sm:gap-4'
         >
-          {TASKS.map((task) => (
+          {tasks.map((task) => (
             <Tabs.Tab
               key={task.id}
               aria-label={intl.formatMessage({ id: `select.task.${task.id}` })}
-              className='group relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary text-[22px] outline-none focus-visible:ring-3 focus-visible:ring-ring sm:size-19 sm:text-[36px]'
+              className='group relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring sm:size-19'
               value={task.id}
             >
               <span
@@ -48,12 +50,10 @@ export const TaskSelectionSection = () => {
                 className='absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-40 group-data-active:opacity-100'
                 style={{ backgroundColor: task.tabColor }}
               />
-              <span
+              <task.icon
                 aria-hidden='true'
-                className='relative transition-transform duration-300 group-hover:scale-110'
-              >
-                {task.emoji}
-              </span>
+                className='relative size-7 transition-transform duration-300 group-hover:scale-110 sm:size-10'
+              />
             </Tabs.Tab>
           ))}
         </Tabs.List>
@@ -69,7 +69,7 @@ export const TaskSelectionSection = () => {
             aria-hidden='true'
             className='relative mx-auto mb-4 h-72 w-full sm:absolute sm:right-[-4%] sm:bottom-[-38%] sm:mb-0 sm:h-[125%] sm:w-[52%]'
           >
-            {TASKS.map((task) => (
+            {tasks.map((task) => (
               <motion.div
                 key={task.id}
                 animate={{
@@ -91,7 +91,7 @@ export const TaskSelectionSection = () => {
             ))}
           </div>
 
-          {TASKS.map((task) => (
+          {tasks.map((task) => (
             <Tabs.Panel
               keepMounted
               key={task.id}

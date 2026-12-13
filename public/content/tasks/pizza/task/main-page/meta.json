@@ -1,0 +1,5 @@
+{
+  "title": "Главная страница",
+  "defaultOpen": true,
+  "pages": ["index", "catalog", "cart", "checkout"]
+}

@@ -10,5 +10,5 @@ export const guidesSource = loader({
 export const tasksSource = loader({
   source: tasks.toFumadocsSource(),
   baseUrl: '/tasks',
-  url: (slugs) => `/tasks/${slugs[0]}`
+  url: (slugs) => `/tasks/${slugs.join('/')}`
 });

@@ -97,6 +97,8 @@
 }
 
 :root {
+  --width-default: 80rem;
+
   --color-neutral-50: rgb(251, 251, 251);
   --color-neutral-100: rgb(245, 245, 245);
   --color-neutral-200: rgb(243, 243, 243);
@@ -358,7 +360,8 @@
 
 @layer components {
   .content-container {
-    @apply px-6 max-w-7xl mx-auto w-full;
+    @apply mx-auto w-full px-6;
+    max-width: var(--width-default);
   }
 }
 

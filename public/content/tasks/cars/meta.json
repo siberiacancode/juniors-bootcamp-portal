@@ -1,0 +1,5 @@
+{
+  "title": "Аренда машин",
+  "defaultOpen": true,
+  "pages": ["index", "articles"]
+}

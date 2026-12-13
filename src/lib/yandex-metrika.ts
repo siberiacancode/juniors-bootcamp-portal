@@ -1,6 +1,6 @@
 import { createYandexMetrika } from '@siberiacancode/yandex-metrika';
 
-import type { ProjectFramework, ProjectTask } from '@/types';
+import type { ProjectFramework, TaskApi, TaskLevel, TaskType } from '@/types';
 
 const YANDEX_METRIKA_COUNTER_ID = 108002818;
 
@@ -23,7 +23,7 @@ interface GuideSearchInputEvent {
 interface ProjectLinkClickEvent {
   eventName: 'reachGoal';
   params: {
-    task: ProjectTask;
+    task: TaskType;
     username: string;
   };
   target: 'project_code_click';
@@ -40,7 +40,7 @@ interface ProjectContributeClickEvent {
 interface ProjectTaskFilterClickEvent {
   eventName: 'reachGoal';
   params: {
-    task: ProjectTask;
+    task: TaskType;
   };
   target: 'project_task_filter_click';
 }
@@ -53,6 +53,22 @@ interface ProjectFrameworkFilterClickEvent {
   target: 'project_framework_filter_click';
 }
 
+interface TaskLevelChangeEvent {
+  eventName: 'reachGoal';
+  params: {
+    level: TaskLevel;
+  };
+  target: 'task_level_change';
+}
+
+interface TaskApiChangeEvent {
+  eventName: 'reachGoal';
+  params: {
+    api: TaskApi;
+  };
+  target: 'task_api_change';
+}
+
 export const yandexMetrika = createYandexMetrika<
   | GuideBadgeClickEvent
   | GuideSearchInputEvent
@@ -60,4 +76,6 @@ export const yandexMetrika = createYandexMetrika<
   | ProjectFrameworkFilterClickEvent
   | ProjectLinkClickEvent
   | ProjectTaskFilterClickEvent
+  | TaskApiChangeEvent
+  | TaskLevelChangeEvent
 >(YANDEX_METRIKA_COUNTER_ID);

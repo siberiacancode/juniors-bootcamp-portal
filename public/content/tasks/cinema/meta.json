@@ -1,0 +1,5 @@
+{
+  "title": "Онлайн кинотеатр",
+  "defaultOpen": true,
+  "pages": ["index", "articles"]
+}

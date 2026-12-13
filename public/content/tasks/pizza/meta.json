@@ -1,0 +1,5 @@
+{
+  "title": "Доставка пиццы",
+  "defaultOpen": true,
+  "pages": ["index", "start", "task", "profile", "submission", "articles"]
+}

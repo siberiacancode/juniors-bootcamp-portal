@@ -1,0 +1,5 @@
+{
+  "title": "Старт",
+  "defaultOpen": true,
+  "pages": ["overview", "setup"]
+}
