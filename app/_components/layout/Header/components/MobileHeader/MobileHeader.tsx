@@ -4,10 +4,10 @@ import { useDisclosure } from '@siberiacancode/reactuse';
 import {
   ArrowRightIcon,
   BookOpenIcon,
+  BotIcon,
   CodeXmlIcon,
   LayersIcon,
   Loader2Icon,
-  LoaderIcon,
   MenuIcon,
   XIcon
 } from 'lucide-react';
@@ -125,10 +125,7 @@ export const MobileHeader = () => {
             <div className='px-2 pt-2 pb-1 text-[12px]/4 tracking-wide text-muted-fg'>
               <IntlText path='navigation.tasks' />
             </div>
-            <NavigationMenuCard
-              className='opacity-50 hover:bg-transparent'
-              render={<button disabled aria-disabled='true' type='button' />}
-            >
+            <NavigationMenuCard render={<Link href='/tasks/games' onClick={menu.close} />}>
               <NavigationMenuCardIcon>
                 <VideoGameIcon aria-hidden='true' className='size-6' />
               </NavigationMenuCardIcon>
@@ -215,12 +212,9 @@ export const MobileHeader = () => {
             <div className='px-2 pt-2 pb-1 text-[12px]/4 tracking-wide text-muted-fg'>
               <IntlText path='navigation.docs' />
             </div>
-            <NavigationMenuCard
-              className='opacity-50 hover:bg-transparent'
-              render={<button disabled aria-disabled='true' type='button' />}
-            >
+            <NavigationMenuCard render={<Link href='/skills' onClick={menu.close} />}>
               <NavigationMenuCardIcon>
-                <LoaderIcon aria-hidden='true' className='size-4.5' />
+                <BotIcon aria-hidden='true' className='size-4.5' />
               </NavigationMenuCardIcon>
               <span className='flex min-w-0 flex-col'>
                 <NavigationMenuCardTitle>

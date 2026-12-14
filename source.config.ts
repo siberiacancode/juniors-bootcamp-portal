@@ -16,6 +16,15 @@ export const tasks = defineDocs({
   }
 });
 
+export const skills = defineDocs({
+  dir: 'public/content/skills',
+  docs: {
+    schema: pageSchema.extend({
+      description: z.string()
+    })
+  }
+});
+
 export const guides = defineDocs({
   dir: 'public/contents/guides',
   docs: {

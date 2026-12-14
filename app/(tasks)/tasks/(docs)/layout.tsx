@@ -1,13 +1,22 @@
 import type { PropsWithChildren } from 'react';
 
+import type { TaskSettings } from '@/types';
+
 import { DocsLayout } from '@/components/docs';
+import { COOKIES } from '@/constants';
 import { tasksSource } from '@/lib/source';
+import { getCookieValue } from '@/utils/server';
 
 import { TASKS } from '../../tasks/_constants';
 import { TaskSidebar } from './_components/TaskSidebar';
 import { getTaskFolder } from './_helpers/getTaskFolder';
 
-const TaskLayout = ({ children }: PropsWithChildren) => {
+const TaskLayout = async ({ children }: PropsWithChildren) => {
+  const taskSettings = await getCookieValue<TaskSettings>(COOKIES.TASK_SETTINGS, {
+    level: 'junior',
+    api: 'rest'
+  });
+
   const tasks = Object.keys(TASKS).flatMap((id) => {
     const page = tasksSource.getPage([id]);
 
@@ -20,8 +29,8 @@ const TaskLayout = ({ children }: PropsWithChildren) => {
     <>
       <style>{':root { --width-default: 90rem; }'}</style>
 
-      <DocsLayout>
-        <TaskSidebar tasks={tasks} />
+      <DocsLayout className='max-lg:mt-3 max-lg:grid-cols-[minmax(0,1fr)_auto] max-lg:gap-x-0 max-lg:gap-y-2.5'>
+        <TaskSidebar settings={taskSettings} tasks={tasks} />
         {children}
       </DocsLayout>
     </>

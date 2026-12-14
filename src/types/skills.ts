@@ -4,3 +4,9 @@ export interface Skill {
   key: string;
   url: string;
 }
+
+export interface SkillGroup {
+  id: string;
+  items: Skill[];
+  title: string;
+}
