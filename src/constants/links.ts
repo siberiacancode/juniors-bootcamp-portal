@@ -6,6 +6,7 @@ export const LINKS = {
     YOUTUBE: 'https://www.youtube.com/@siberiacancode'
   },
   OPENSOURCE: {
+    AGENT_SKILLS: 'https://skills.sh/siberiacancode/agent-skills',
     REACTUSE: 'https://siberiacancode.github.io/reactuse/',
     MOCK_CONFIG: 'https://www.npmjs.com/package/@siberiacancode/mock-config-server',
     APICRAFT: 'https://www.npmjs.com/package/@siberiacancode/apicraft',

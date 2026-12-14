@@ -31,7 +31,7 @@ const DocsLayoutSidebar = ({ className, render, ...props }: useRender.ComponentP
     props: mergeProps<'aside'>(
       {
         className: cn(
-          'sticky top-24 hidden h-fit max-h-[calc(100vh-7rem)] min-w-0 overflow-y-auto lg:block',
+          'sticky top-24 h-fit max-h-[calc(100vh-7rem)] min-w-0 overflow-y-auto',
           className
         )
       },

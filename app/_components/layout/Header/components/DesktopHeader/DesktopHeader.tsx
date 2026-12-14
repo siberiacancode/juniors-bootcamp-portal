@@ -3,10 +3,10 @@
 import {
   ArrowRightIcon,
   BookOpenIcon,
+  BotIcon,
   CodeXmlIcon,
   LayersIcon,
   Loader2Icon,
-  LoaderIcon,
   PackageIcon as OutlinePackageIcon
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
@@ -88,8 +88,7 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
                   <IntlText path='navigation.tasks' />
                 </div>
                 <NavigationMenuCard
-                  className='opacity-50 hover:bg-transparent'
-                  render={<button disabled aria-disabled='true' type='button' />}
+                  render={<NavigationMenuLink render={<Link href='/tasks/games' />} />}
                 >
                   <NavigationMenuCardIcon>
                     <VideoGameIcon aria-hidden='true' className='size-6' />
@@ -193,11 +192,10 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
               </NavigationMenuTrigger>
               <NavigationMenuContent className='w-[320px]'>
                 <NavigationMenuCard
-                  className='opacity-50 hover:bg-transparent'
-                  render={<button disabled aria-disabled='true' type='button' />}
+                  render={<NavigationMenuLink render={<Link href='/skills' />} />}
                 >
                   <NavigationMenuCardIcon>
-                    <LoaderIcon aria-hidden='true' className='size-4.5' />
+                    <BotIcon aria-hidden='true' className='size-4.5' />
                   </NavigationMenuCardIcon>
                   <span className='flex min-w-0 flex-col'>
                     <NavigationMenuCardTitle>
