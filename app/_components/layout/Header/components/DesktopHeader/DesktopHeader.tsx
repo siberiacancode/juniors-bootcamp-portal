@@ -69,9 +69,9 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
 
   return (
     <header className='relative z-40 hidden w-full bg-background text-foreground min-[861px]:block'>
-      <div className='content-container relative z-3 flex h-22 items-center gap-6 px-9 py-3'>
+      <div className='content-container relative z-3 flex h-22 items-center gap-3 px-5 py-3 lg:gap-6 lg:px-9'>
         <Link
-          className='mr-4 font-pixelify-sans text-[32px]/10 font-bold tracking-wide text-foreground'
+          className='font-pixelify-sans text-[32px]/10 font-bold tracking-wide text-foreground lg:mr-4'
           href='/'
         >
           jb
