@@ -11,6 +11,7 @@ export const getGuideModule = async (slug: string) => {
 
   return {
     default: page.data.body,
+    toc: page.data.toc,
     metadata: {
       title: page.data.title,
       description: page.data.description,

@@ -5,12 +5,13 @@ import { AnchorProvider } from 'fumadocs-core/toc';
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  ArrowUpIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   DatabaseIcon,
-  ListIcon,
   MessageSquareIcon,
   PencilLineIcon,
+  TextAlignEndIcon,
   XIcon
 } from 'lucide-react';
 import Link from 'next/link';
@@ -22,6 +23,10 @@ import {
   DOCS_MDX_COMPONENTS,
   DocsArticleActions,
   DocsBreadcrumbs,
+  DocsDesktopToc,
+  DocsDesktopTocItems,
+  DocsDesktopTocList,
+  DocsDesktopTocTitle,
   DocsLayoutActions,
   DocsLayoutAside,
   DocsLayoutContent,
@@ -29,16 +34,16 @@ import {
   DocsLayoutSettings,
   DocsLink,
   DocsLinks,
-  DocsMobileNavigation,
-  DocsMobileNavigationBar,
-  DocsMobileNavigationBody,
-  DocsMobileNavigationClose,
-  DocsMobileNavigationContent,
-  DocsMobileNavigationDialog,
-  DocsMobileNavigationFooter,
-  DocsMobileNavigationHeader,
-  DocsMobileNavigationTitle,
-  DocsMobileNavigationTrigger,
+  DocsMobileToc,
+  DocsMobileTocBody,
+  DocsMobileTocClose,
+  DocsMobileTocContent,
+  DocsMobileTocFooter,
+  DocsMobileTocHeader,
+  DocsMobileTocItems,
+  DocsMobileTocList,
+  DocsMobileTocTitle,
+  DocsMobileTocTrigger,
   DocsPageContent,
   DocsPageDescription,
   DocsPageHeader,
@@ -47,17 +52,9 @@ import {
   DocsPagerLink,
   DocsPagerTitle,
   DocsPageTitle,
-  DocsPageToolbar,
-  DocsSidebar,
-  DocsToc,
-  DocsTocItems,
-  DocsTocList,
-  DocsTocScrollToTop,
-  DocsTocTitle,
-  DocsTreeItems
+  DocsPageToolbar
 } from '@/components/docs';
 import { FigmaIcon } from '@/components/icons';
-import { Typography } from '@/components/ui';
 import { COOKIES, LINKS } from '@/constants';
 import { IntlText } from '@/intl';
 import { intl } from '@/intl/server';
@@ -66,8 +63,6 @@ import { getCookieValue } from '@/utils/server';
 
 import { TASKS } from '../../_constants';
 import { TaskSettings } from '../_components/TaskSettings';
-import { TaskSwitcher } from '../_components/TaskSwitcher';
-import { getTaskFolder } from '../_helpers/getTaskFolder';
 
 interface TaskPageProps {
   params: Promise<{ slug: string[] }>;
@@ -111,9 +106,13 @@ const TaskPage = async ({ params }: TaskPageProps) => {
 
   const page = tasksSource.getPage(slug);
   const taskPage = tasksSource.getPage([taskSlug]);
-  const tree = getTaskFolder(taskSlug);
 
   if (!page || !taskPage || !Object.hasOwn(TASKS, taskSlug)) notFound();
+
+  const taskSettings = await getCookieValue<TaskSettingsValue>(COOKIES.TASK_SETTINGS, {
+    level: 'junior',
+    api: 'rest'
+  });
 
   const task = TASKS[taskSlug as keyof typeof TASKS];
   const { title, description, toc, body: MDX } = page.data;
@@ -121,11 +120,6 @@ const TaskPage = async ({ params }: TaskPageProps) => {
   const taskTitle = taskPage.data.title;
   const contentPath = `/content/tasks/${page.path}`;
   const neighbours = findNeighbour(tasksSource.pageTree, page.url);
-
-  const initialValue = await getCookieValue<TaskSettingsValue>(COOKIES.TASK_SETTINGS, {
-    level: 'junior',
-    api: 'rest'
-  });
 
   const links = (
     <DocsLinks aria-label={intl.formatMessage({ id: 'label.docsLinks' })}>
@@ -161,86 +155,76 @@ const TaskPage = async ({ params }: TaskPageProps) => {
 
   return (
     <AnchorProvider single toc={toc}>
-      <DocsMobileNavigation>
-        <TaskSwitcher id={taskSlug} title={taskTitle} />
-
-        <DocsMobileNavigationBar>
-          <DocsMobileNavigationDialog disablePointerDismissal>
-            <DocsMobileNavigationTrigger>
-              <ListIcon aria-hidden='true' className='size-4 shrink-0' />
-
-              <span className='truncate'>
-                {taskTitle} · {title}
-              </span>
-
-              <ChevronDownIcon aria-hidden='true' className='ml-auto size-4 shrink-0' />
-            </DocsMobileNavigationTrigger>
-
-            <DocsMobileNavigationContent>
-              <DocsMobileNavigationHeader>
-                <DocsMobileNavigationTitle>
-                  <IntlText path='label.navigation' />
-                </DocsMobileNavigationTitle>
-
-                <DocsMobileNavigationClose
-                  aria-label={intl.formatMessage({
-                    id: 'label.closeNavigation'
-                  })}
-                >
-                  <XIcon aria-hidden='true' className='size-4.5' />
-                </DocsMobileNavigationClose>
-              </DocsMobileNavigationHeader>
-
-              <DocsMobileNavigationBody>
-                <DocsSidebar
-                  aria-label={intl.formatMessage({
-                    id: 'label.navigation'
-                  })}
-                >
-                  {tree && <DocsTreeItems nodes={tree.children} />}
-                </DocsSidebar>
-              </DocsMobileNavigationBody>
-
-              <DocsMobileNavigationFooter>
-                <Typography
-                  as='p'
-                  className='mb-3 text-[12px] font-bold text-muted-fg uppercase'
-                  variant='caption'
-                >
-                  <IntlText path='label.taskSettings' />
-                </Typography>
-
-                <TaskSettings initialValue={initialValue} />
-              </DocsMobileNavigationFooter>
-            </DocsMobileNavigationContent>
-          </DocsMobileNavigationDialog>
-
-          {!!toc.length && (
-            <DocsToc
+      {!!toc.length && (
+        <DocsMobileToc>
+          <DocsMobileTocTrigger aria-label={intl.formatMessage({ id: 'label.tableOfContents' })}>
+            <TextAlignEndIcon aria-hidden className='size-4' />
+            <ChevronDownIcon aria-hidden className='size-4 group-data-popup-open:rotate-180' />
+          </DocsMobileTocTrigger>
+          <DocsMobileTocContent>
+            <DocsMobileTocHeader>
+              <DocsMobileTocTitle>
+                <IntlText path='label.onThisPage' />
+              </DocsMobileTocTitle>
+              <DocsMobileTocClose
+                aria-label={intl.formatMessage({
+                  id: 'label.closeNavigation'
+                })}
+              >
+                <XIcon aria-hidden className='size-4.5' />
+              </DocsMobileTocClose>
+            </DocsMobileTocHeader>
+            <DocsMobileTocBody
               aria-label={intl.formatMessage({
                 id: 'label.tableOfContents'
               })}
             >
-              <DocsTocTitle>
-                <IntlText path='label.onThisPage' />
-              </DocsTocTitle>
-
-              <DocsTocList>
-                <DocsTocItems items={toc} />
-              </DocsTocList>
-
-              <DocsTocScrollToTop>
-                <IntlText path='button.scrollToTop' />
-                <ArrowUpIcon aria-hidden='true' className='size-4' />
-              </DocsTocScrollToTop>
-            </DocsToc>
-          )}
-        </DocsMobileNavigationBar>
-      </DocsMobileNavigation>
-
-      <DocsLayoutContent>
+              <DocsMobileTocList>
+                <DocsMobileTocItems items={toc} />
+              </DocsMobileTocList>
+            </DocsMobileTocBody>
+            {(neighbours.previous || neighbours.next) && (
+              <DocsMobileTocFooter>
+                <DocsPager
+                  aria-label={intl.formatMessage({ id: 'label.docsPager' })}
+                  className='-mx-1 my-0 grid-cols-2 gap-2'
+                >
+                  {(['previous', 'next'] as const).map((direction) => {
+                    const page = neighbours[direction];
+                    if (!page) return null;
+                    return (
+                      <DocsPagerLink
+                        key={direction}
+                        className='min-h-15.5 gap-0.5 rounded-20 px-4 py-3 data-[direction=next]:col-start-2'
+                        direction={direction}
+                        render={<Link href={page.url as Route} />}
+                      >
+                        <DocsPagerLabel className='mb-0 gap-1 text-[12px]/4 font-semibold'>
+                          {direction === 'previous' && (
+                            <ChevronLeftIcon aria-hidden className='size-4' />
+                          )}
+                          <IntlText
+                            path={direction === 'previous' ? 'button.goBack' : 'button.goNext'}
+                          />
+                          {direction === 'next' && (
+                            <ChevronRightIcon aria-hidden className='size-4' />
+                          )}
+                        </DocsPagerLabel>
+                        <DocsPagerTitle className='truncate text-[15px]/5'>
+                          {page.name}
+                        </DocsPagerTitle>
+                      </DocsPagerLink>
+                    );
+                  })}
+                </DocsPager>
+              </DocsMobileTocFooter>
+            )}
+          </DocsMobileTocContent>
+        </DocsMobileToc>
+      )}
+      <DocsLayoutContent className='max-lg:col-span-full max-lg:-mx-5 max-lg:border-t max-lg:border-border-soft max-lg:px-5 max-lg:pt-5'>
         <DocsPageHeader>
-          <DocsPageToolbar>
+          <DocsPageToolbar className='hidden lg:flex'>
             <DocsBreadcrumbs
               items={[
                 {
@@ -255,7 +239,7 @@ const TaskPage = async ({ params }: TaskPageProps) => {
             <DocsArticleActions articleUrl={contentPath} />
           </DocsPageToolbar>
 
-          <DocsPageTitle>{title}</DocsPageTitle>
+          <DocsPageTitle id='page-title'>{title}</DocsPageTitle>
 
           {description && <DocsPageDescription>{description}</DocsPageDescription>}
         </DocsPageHeader>
@@ -298,27 +282,30 @@ const TaskPage = async ({ params }: TaskPageProps) => {
         )}
       </DocsLayoutContent>
 
-      <DocsLayoutMobileActions>{links}</DocsLayoutMobileActions>
+      <DocsLayoutMobileActions className='col-span-full mt-4 space-y-4'>
+        <DocsArticleActions articleUrl={contentPath} className='justify-end' />
+        {links}
+      </DocsLayoutMobileActions>
 
       <DocsLayoutAside>
         <DocsLayoutSettings>
-          <TaskSettings initialValue={initialValue} />
+          <TaskSettings initialValue={taskSettings} />
         </DocsLayoutSettings>
 
         {!!toc.length && (
-          <DocsToc
+          <DocsDesktopToc
             aria-label={intl.formatMessage({
               id: 'label.tableOfContents'
             })}
           >
-            <DocsTocTitle>
+            <DocsDesktopTocTitle>
               <IntlText path='label.onThisPage' />
-            </DocsTocTitle>
+            </DocsDesktopTocTitle>
 
-            <DocsTocList>
-              <DocsTocItems items={toc} />
-            </DocsTocList>
-          </DocsToc>
+            <DocsDesktopTocList>
+              <DocsDesktopTocItems items={toc} />
+            </DocsDesktopTocList>
+          </DocsDesktopToc>
         )}
 
         <DocsLayoutActions>{links}</DocsLayoutActions>

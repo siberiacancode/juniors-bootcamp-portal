@@ -1,0 +1,116 @@
+[
+  {
+    "key": "workflow/code-review",
+    "command": "/code-review",
+    "description": "Use when reviewing code changes for defects and practical improvements.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/code-review/SKILL.md"
+  },
+  {
+    "key": "workflow/docs-init",
+    "command": "/docs-init",
+    "description": "Use when initializing documentation for a project.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/docs-init/SKILL.md"
+  },
+  {
+    "key": "workflow/docs",
+    "command": "/docs",
+    "description": "Use when preparing documentation for a feature.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/docs/SKILL.md"
+  },
+  {
+    "key": "workflow/grill",
+    "command": "/grill",
+    "description": "Use when exploring a decision or idea through guided questions.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/grill/SKILL.md"
+  },
+  {
+    "key": "workflow/implementation",
+    "command": "/implementation",
+    "description": "Use when implementing an approved task in the codebase.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/implementation/SKILL.md"
+  },
+  {
+    "key": "workflow/integration-test-analyze",
+    "command": "/integration-test-analyze",
+    "description": "Use when deciding integration test coverage for a feature.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/integration-test-analyze/SKILL.md"
+  },
+  {
+    "key": "workflow/mr-explain",
+    "command": "/mr-explain",
+    "description": "Use when a code change needs author-side explanations for reviewers.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/mr-explain/SKILL.md"
+  },
+  {
+    "key": "workflow/mr",
+    "command": "/mr",
+    "description": "Use when preparing and creating a merge request or pull request.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/mr/SKILL.md"
+  },
+  {
+    "key": "workflow/refinement",
+    "command": "/refinement",
+    "description": "Refine a task into a high-level picture of how the project will change.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/refinement/SKILL.md"
+  },
+  {
+    "key": "workflow/setup",
+    "command": "/setup",
+    "description": "Use when configuring the repository for the feature workflow.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/setup/SKILL.md"
+  },
+  {
+    "key": "workflow/testcase-analyze",
+    "command": "/testcase-analyze",
+    "description": "Use when assessing product test-case coverage.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/testcase-analyze/SKILL.md"
+  },
+  {
+    "key": "workflow/tickets",
+    "command": "/tickets",
+    "description": "Use when turning an approved feature into implementation tasks.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/tickets/SKILL.md"
+  },
+  {
+    "key": "workflow/unit-test-analyze",
+    "command": "/unit-test-analyze",
+    "description": "Use when deciding unit test coverage for an implementation.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/workflow/unit-test-analyze/SKILL.md"
+  },
+  {
+    "key": "shared/coding",
+    "command": "/coding",
+    "description": "Shared conventions for implementing and reviewing code.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/shared/coding/SKILL.md"
+  },
+  {
+    "key": "shared/documentation",
+    "command": "/documentation",
+    "description": "Shared rules for architecture, API contracts, user scenarios, validations, and test cases.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/shared/documentation/SKILL.md"
+  },
+  {
+    "key": "shared/grilling",
+    "command": "/grilling",
+    "description": "Use when a task requires the user to resolve decisions or choose between alternatives.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/shared/grilling/SKILL.md"
+  },
+  {
+    "key": "shared/language",
+    "command": "/language",
+    "description": "Shared conventions for agent-facing and user-facing language.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/shared/language/SKILL.md"
+  },
+  {
+    "key": "shared/testing",
+    "command": "/testing",
+    "description": "Shared rules for test cases, unit tests, and integration tests.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/shared/testing/SKILL.md"
+  },
+  {
+    "key": "packages/reactuse",
+    "command": "/reactuse",
+    "description": "Practical playbook for React teams to choose and apply reactuse hooks across state, async flows, browser APIs, and UI interactions. Use it when replacing custom hook logic with production-ready patterns that stay compatible with SSR and Next.js.",
+    "url": "https://github.com/siberiacancode/agent-skills/blob/main/skills/packages/reactuse/SKILL.md"
+  }
+]
