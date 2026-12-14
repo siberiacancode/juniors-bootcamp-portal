@@ -403,6 +403,12 @@ pre.shiki {
   }
 }
 
+@keyframes task-progress {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes pulse-cta {
   0%,
   100% {
@@ -410,5 +416,32 @@ pre.shiki {
   }
   50% {
     transform: scale(1.03);
+  }
+}
+
+[data-slot='lava-wordmark'] text {
+  font-family: var(--font-nunito), sans-serif;
+  font-size: 147px;
+  font-weight: 900;
+  letter-spacing: -4.4px;
+  text-anchor: middle;
+}
+
+[data-slot='lava-wordmark'] circle {
+  animation: lava-rise ease-in-out infinite alternate;
+}
+
+@keyframes lava-rise {
+  from {
+    transform: translateY(var(--from));
+  }
+  to {
+    transform: translateY(var(--to));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='lava-wordmark'] circle {
+    animation-play-state: paused;
   }
 }
