@@ -59,8 +59,8 @@ export const SocialsSection = () => (
 
         <IconButton
           asChild
-          rounded
           className='absolute right-4 bottom-4 z-10 bg-background text-action-primary hover:bg-background sm:right-6 sm:bottom-6'
+          shape='round'
         >
           <Link href={LINKS.SOCIAL.TELEGRAM} rel='noopener noreferrer' target='_blank'>
             <TelegramIcon className='size-7 dark:fill-(--color-olive-100)' />

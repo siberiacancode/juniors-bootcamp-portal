@@ -2,6 +2,12 @@
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import '@siberiacancode/uikit/styles/base.css' layer(components);
+@import '@siberiacancode/uikit/styles/button.css' layer(components);
+@import '@siberiacancode/uikit/styles/icon-button.css' layer(components);
+@import '@siberiacancode/uikit/styles/input.css' layer(components);
+@import '@siberiacancode/uikit/styles/select.css' layer(components);
+@import '@siberiacancode/uikit/styles/typography.css' layer(components);
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Button, IconButton, Typography } from '@/components/ui';
+import { IconButton, LinkButton, Typography } from '@/components/ui';
 import { LINKS } from '@/constants';
 import { SOCIALS } from '@/constants/socials';
 import { IntlText } from '@/intl';
@@ -30,11 +30,15 @@ export const Footer = () => (
             <IntlText path='footer.description' />
           </Typography>
 
-          <Button asChild className='mt-5 sm:mt-6' size='sm'>
-            <a href={LINKS.SOCIAL.TELEGRAM} rel='noopener noreferrer' target='_blank'>
-              <IntlText path='button.contact' />
-            </a>
-          </Button>
+          <LinkButton
+            className='mt-5 sm:mt-6'
+            href={LINKS.SOCIAL.TELEGRAM}
+            rel='noopener noreferrer'
+            size='sm'
+            target='_blank'
+          >
+            <IntlText path='button.contact' />
+          </LinkButton>
 
           <ul
             aria-label={intl.formatMessage({ id: 'footer.social.title' })}

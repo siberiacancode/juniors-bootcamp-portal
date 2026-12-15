@@ -166,6 +166,7 @@ const CardPayment = ({ amount, cardId, panmask, taskId, transactionId }: CardPay
                         inputMode='numeric'
                         name={field.name}
                         placeholder={intl.formatMessage({ id: 'field.cvv.placeholder' })}
+                        size='lg'
                       />
                       {fieldState.error?.message && (
                         <Typography as='p' className='text-danger' variant='caption'>
@@ -223,6 +224,7 @@ const CardPayment = ({ amount, cardId, panmask, taskId, transactionId }: CardPay
                       inputMode='numeric'
                       name={field.name}
                       placeholder={intl.formatMessage({ id: 'field.cardNumber.placeholder' })}
+                      size='lg'
                     />
                     {fieldState.error?.message && (
                       <Typography as='p' className='text-danger' variant='caption'>
@@ -252,6 +254,7 @@ const CardPayment = ({ amount, cardId, panmask, taskId, transactionId }: CardPay
                         inputMode='numeric'
                         name={field.name}
                         placeholder={intl.formatMessage({ id: 'field.cardExpiry.placeholder' })}
+                        size='lg'
                       />
                       {fieldState.error?.message && (
                         <Typography as='p' className='text-danger' variant='caption'>
@@ -280,6 +283,7 @@ const CardPayment = ({ amount, cardId, panmask, taskId, transactionId }: CardPay
                         inputMode='numeric'
                         name={field.name}
                         placeholder={intl.formatMessage({ id: 'field.cvv.placeholder' })}
+                        size='lg'
                       />
                       {fieldState.error?.message && (
                         <Typography as='p' className='text-danger' variant='caption'>

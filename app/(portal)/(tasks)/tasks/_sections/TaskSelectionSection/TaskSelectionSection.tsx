@@ -4,12 +4,11 @@ import { Tabs } from '@base-ui/react/tabs';
 import { ArrowUpRight, Code2, Database, ListChecks } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
 
 import { FigmaIcon } from '@/components/icons';
-import { Button, Typography } from '@/components/ui';
+import { LinkButton, Typography } from '@/components/ui';
 import { IntlText } from '@/intl';
 
 import { TASKS } from '../../_constants';
@@ -160,11 +159,9 @@ export const TaskSelectionSection = () => {
                   ))}
                 </div>
 
-                <Button asChild className='w-full' size='lg'>
-                  <Link href={task.href}>
-                    <IntlText path='button.startTask' />
-                  </Link>
-                </Button>
+                <LinkButton className='w-full' href={task.href} size='lg'>
+                  <IntlText path='button.startTask' />
+                </LinkButton>
               </div>
             </Tabs.Panel>
           ))}

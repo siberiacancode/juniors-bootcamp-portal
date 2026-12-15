@@ -1,18 +1,17 @@
 'use client';
 
 import { motion } from 'motion/react';
-import Link from 'next/link';
 import { useIntl } from 'react-intl';
 
 import type { Project } from '@/types';
 
 import { GithubIcon } from '@/components/icons';
 import {
-  Button,
   Carousel,
   CarouselContent,
   CarouselDots,
   CarouselItem,
+  LinkButton,
   ProjectCard,
   ProjectCardActions,
   ProjectCardAuthor,
@@ -160,11 +159,14 @@ export const ProjectsSection = ({ projects }: ProjectsSectionProps) => {
         </motion.div>
       </Carousel>
 
-      <Button asChild className='w-full md:col-start-2 md:row-start-1 md:mb-2 md:w-auto' size='lg'>
-        <Link href='/projects'>
-          <IntlText path='button.allProjects' />
-        </Link>
-      </Button>
+      <LinkButton
+        className='w-full md:col-start-2 md:row-start-1 md:mb-2 md:w-auto'
+        href='/projects'
+
+        size='lg'
+      >
+        <IntlText path='button.allProjects' />
+      </LinkButton>
     </motion.section>
   );
 };

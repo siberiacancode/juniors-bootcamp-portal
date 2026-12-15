@@ -54,8 +54,8 @@ const ThemeButton = dynamic(
     ssr: false,
     loading: () => (
       <IconButton
-        rounded
         className='size-10 rounded-full bg-muted text-foreground hover:bg-secondary'
+        shape='round'
         variant='ghost'
       >
         <Loader2Icon className='animate-spin' />
@@ -384,7 +384,7 @@ export const DesktopHeader = ({ tree }: DesktopHeaderProps) => {
 
         <div className='flex flex-1 items-center justify-end gap-2'>
           <Search tree={tree} variant='desktop' />
-          <IconButton asChild rounded className='bg-muted hover:bg-secondary' variant='ghost'>
+          <IconButton asChild className='bg-muted hover:bg-secondary' shape='round' variant='ghost'>
             <Link
               aria-label={intl.formatMessage({ id: 'label.github' })}
               href={LINKS.SOCIAL.GITHUB}

@@ -11,6 +11,7 @@ import {
   Empty,
   EmptyDescription,
   EmptyTitle,
+  LinkButton,
   ProjectCard,
   ProjectCardActions,
   ProjectCardAuthor,
@@ -89,16 +90,16 @@ export const GallerySection = ({ projects }: GallerySectionProps) => {
           </Select>
         </div>
 
-        <Button
-          asChild
+        <LinkButton
           className='w-full sm:w-auto'
+          href={LINKS.PROJECTS.CONTRIBUTING}
+          rel='noopener noreferrer'
           size='lg'
+          target='_blank'
           onClick={functions.onContributeClick}
         >
-          <a href={LINKS.PROJECTS.CONTRIBUTING} rel='noopener noreferrer' target='_blank'>
-            <IntlText path='button.addProject' />
-          </a>
-        </Button>
+          <IntlText path='button.addProject' />
+        </LinkButton>
       </div>
 
       {!!state.filteredProjects.length && (

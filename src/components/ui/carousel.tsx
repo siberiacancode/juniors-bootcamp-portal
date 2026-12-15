@@ -5,6 +5,7 @@ import type { AutoplayOptionsType } from 'embla-carousel-autoplay';
 import type { EmblaViewportRefType } from 'embla-carousel-react';
 import type { ComponentProps, KeyboardEvent } from 'react';
 
+import { IconButton } from '@siberiacancode/uikit';
 import Autoplay from 'embla-carousel-autoplay';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
@@ -12,8 +13,6 @@ import { Slot } from 'radix-ui';
 import { createContext, use, useEffect, useState } from 'react';
 
 import { cn } from '@/lib/utils';
-
-import { IconButton } from './icon-button';
 
 type CarouselRef = EmblaViewportRefType;
 type CarouselApi = EmblaCarouselType;

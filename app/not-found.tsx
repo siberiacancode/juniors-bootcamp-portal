@@ -1,6 +1,4 @@
-import Link from 'next/link';
-
-import { Button, Typography } from '@/components/ui';
+import { LinkButton, Typography } from '@/components/ui';
 import { IntlText } from '@/intl';
 
 import { Footer } from './(portal)/_components/Footer/Footer';
@@ -11,11 +9,9 @@ const NotFound = () => (
       <Typography as='h1' variant='heading-md'>
         <IntlText path='notFound.title' />
       </Typography>
-      <Button asChild variant='ghost'>
-        <Link href='/'>
-          <IntlText path='notFound.backHome' />
-        </Link>
-      </Button>
+      <LinkButton href='/' variant='ghost'>
+        <IntlText path='notFound.backHome' />
+      </LinkButton>
     </main>
     <Footer />
   </>

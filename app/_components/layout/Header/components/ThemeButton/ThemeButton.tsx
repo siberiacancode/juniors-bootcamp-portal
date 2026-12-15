@@ -4,12 +4,10 @@ import type { ComponentProps, MouseEvent } from 'react';
 
 import { MoonIcon, SunIcon } from 'lucide-react';
 
-import type { Button } from '@/components/ui';
-
 import { useTheme } from '@/app/_contexts/theme';
 import { IconButton } from '@/components/ui';
 
-type ThemeButtonProps = ComponentProps<typeof Button>;
+type ThemeButtonProps = ComponentProps<typeof IconButton>;
 
 export const ThemeButton = (props: ThemeButtonProps) => {
   const theme = useTheme();
@@ -21,7 +19,7 @@ export const ThemeButton = (props: ThemeButtonProps) => {
   };
 
   return (
-    <IconButton rounded variant='ghost' onClick={onThemeClick} {...props}>
+    <IconButton shape='round' variant='ghost' onClick={onThemeClick} {...props}>
       {theme.value === 'dark' ? <SunIcon /> : <MoonIcon />}
     </IconButton>
   );
