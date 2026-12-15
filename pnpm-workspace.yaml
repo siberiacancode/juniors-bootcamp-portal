@@ -8,3 +8,5 @@ allowBuilds:
   esbuild: true
   lefthook: true
   sharp: true
+minimumReleaseAgeExclude:
+  - '@siberiacancode/uikit@1.2.0'

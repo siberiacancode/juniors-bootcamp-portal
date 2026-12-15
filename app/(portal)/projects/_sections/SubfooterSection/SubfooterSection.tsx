@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 
-import { Button, Typography } from '@/components/ui';
+import { LinkButton, Typography } from '@/components/ui';
 import { LINKS } from '@/constants';
 import { IntlText } from '@/intl';
 
@@ -30,16 +30,17 @@ export const SubfooterSection = () => {
         <Typography as='p' className='max-w-120 text-white/75' variant='body-md'>
           <IntlText path='page.projects.banner.description' />
         </Typography>
-        <Button
-          asChild
+        <LinkButton
           className='w-full bg-white text-black hover:bg-white/90 sm:w-auto'
+          href={LINKS.PROJECTS.CONTRIBUTING}
+
+          rel='noopener noreferrer'
           size='lg'
+          target='_blank'
           onClick={functions.onContributeClick}
         >
-          <a href={LINKS.PROJECTS.CONTRIBUTING} rel='noopener noreferrer' target='_blank'>
-            <IntlText path='button.submitProject' />
-          </a>
-        </Button>
+          <IntlText path='button.submitProject' />
+        </LinkButton>
       </div>
 
       <div className='pointer-events-none relative z-0 mx-auto mt-6 -mb-5 hidden w-85 max-w-full min-[861px]:block lg:absolute lg:inset-x-0 lg:bottom-0 lg:my-0 lg:h-[calc(100%+8rem)] lg:w-full lg:overflow-hidden'>

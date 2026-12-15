@@ -7,8 +7,8 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-  Button,
   Card,
+  LinkButton,
   Typography
 } from '@/components/ui';
 import { IntlText } from '@/intl';
@@ -64,12 +64,16 @@ const TasksApiPage = () => (
         <IntlText path='page.tasksApi.section.auth.description' />
       </Typography>
 
-      <Button asChild className='sm:w-fit' variant='outline'>
-        <a href='https://juniorsbootcamp.ru/api/otps' rel='noopener noreferrer' target='_blank'>
-          <IntlText path='page.tasksApi.section.auth.otpCodeLink' />
-          <ChevronRightIcon />
-        </a>
-      </Button>
+      <LinkButton
+        className='sm:w-fit'
+        href='https://juniorsbootcamp.ru/api/otps'
+        rel='noopener noreferrer'
+        target='_blank'
+        variant='outline'
+      >
+        <IntlText path='page.tasksApi.section.auth.otpCodeLink' />
+        <ChevronRightIcon />
+      </LinkButton>
     </section>
 
     <section className='flex flex-col gap-8 sm:gap-10'>
@@ -80,16 +84,16 @@ const TasksApiPage = () => (
         <IntlText path='page.tasksApi.section.goals.description' />
       </Typography>
 
-      <Button asChild className='sm:w-fit' variant='outline'>
-        <a
-          href='https://github.com/siberiacancode/juniors-bootcamp-backend'
-          rel='noopener noreferrer'
-          target='_blank'
-        >
-          <IntlText path='page.tasksApi.section.goals.serverCodeLink' />
-          <ChevronRightIcon />
-        </a>
-      </Button>
+      <LinkButton
+        className='sm:w-fit'
+        href='https://github.com/siberiacancode/juniors-bootcamp-backend'
+        rel='noopener noreferrer'
+        target='_blank'
+        variant='outline'
+      >
+        <IntlText path='page.tasksApi.section.goals.serverCodeLink' />
+        <ChevronRightIcon />
+      </LinkButton>
     </section>
 
     <section className='flex flex-col gap-8 sm:gap-10'>

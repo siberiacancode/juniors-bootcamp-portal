@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { DocsLayoutContent } from '@/components/docs';
 import { GithubIcon } from '@/components/icons';
-import { Button, Typography } from '@/components/ui';
+import { LinkButton, Typography } from '@/components/ui';
 import { IntlText } from '@/intl';
 import { intl } from '@/intl/server';
 import { cn } from '@/lib/utils';
@@ -49,23 +49,21 @@ const SkillsPage = () => {
             <IntlText path='page.skills.description' />
           </p>
           <div className='mt-6 flex flex-wrap gap-2 md:mt-7'>
-            <Button
-              asChild
+            <LinkButton
               className='px-4 max-[360px]:px-2 max-[360px]:text-[12px] xl:h-11.5 xl:px-5 xl:text-[16px]'
+
+              href='#catalog'
             >
-              <a href='#catalog'>
-                <IntlText path='button.skillsCatalog' />
-              </a>
-            </Button>
-            <Button
-              asChild
+              <IntlText path='button.skillsCatalog' />
+            </LinkButton>
+            <LinkButton
               className='px-4 max-[360px]:px-2 max-[360px]:text-[12px] xl:h-11.5 xl:px-5 xl:text-[16px]'
+              href='https://github.com/siberiacancode/agent-skills'
+
               variant='secondary'
             >
-              <a href='https://github.com/siberiacancode/agent-skills'>
-                <GithubIcon /> <IntlText path='button.github' />
-              </a>
-            </Button>
+              <GithubIcon /> <IntlText path='button.github' />
+            </LinkButton>
           </div>
           <SkillsInstall />
         </div>

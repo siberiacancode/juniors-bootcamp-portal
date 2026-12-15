@@ -52,8 +52,8 @@ const ThemeButton = dynamic(
     ssr: false,
     loading: () => (
       <IconButton
-        rounded
         className='size-10 rounded-full bg-muted text-foreground hover:bg-secondary'
+        shape='round'
         variant='ghost'
       >
         <Loader2Icon className='animate-spin' />

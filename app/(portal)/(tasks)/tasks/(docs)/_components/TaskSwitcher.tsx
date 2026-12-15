@@ -15,12 +15,12 @@ import {
   VideoGameIcon
 } from '@/components/icons';
 import {
-  Button,
   Drawer,
   DrawerContent,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
+  LinkButton,
   NavigationMenu,
   NavigationMenuAction,
   NavigationMenuCard,
@@ -147,12 +147,16 @@ export const TaskSwitcher = ({ id, title, className, ...props }: TaskSwitcherPro
             </DrawerHeader>
             <div className='flex flex-col gap-0.5 overflow-y-auto px-3 pb-3.5'>{content}</div>
             <div className='px-3 pb-5'>
-              <Button asChild className='w-full text-[16px] font-bold' size='lg'>
-                <Link href='/tasks' onNavigate={drawer.close}>
-                  <IntlText path='button.allTasks' />
-                  <ArrowRightIcon aria-hidden className='size-4' />
-                </Link>
-              </Button>
+              <LinkButton
+                className='w-full text-[16px] font-bold'
+                href='/tasks'
+
+                size='lg'
+                onNavigate={drawer.close}
+              >
+                <IntlText path='button.allTasks' />
+                <ArrowRightIcon aria-hidden className='size-4' />
+              </LinkButton>
             </div>
           </DrawerContent>
         </Drawer>

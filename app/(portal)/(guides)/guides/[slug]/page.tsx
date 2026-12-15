@@ -1,9 +1,8 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import Link from 'next/link';
 
 import { getGuideModule, getGuides } from '@/app/(portal)/(guides)/_helpers';
 import { GithubIcon } from '@/components/icons';
-import { Button, Typography } from '@/components/ui';
+import { LinkButton, Typography } from '@/components/ui';
 import { IntlText } from '@/intl';
 import { CUSTOM_COMPONENTS } from '@/markdown';
 
@@ -48,12 +47,10 @@ const GuidePage = async ({ params }: GuidePageProps) => {
     <main className='content-container mt-10 mb-22 flex flex-col gap-10 sm:mt-12'>
       <section className='flex flex-col items-start gap-6'>
         <div className='flex w-full items-center justify-between'>
-          <Button asChild size='sm' variant='ghost'>
-            <Link href='/guides'>
-              <ChevronLeftIcon />
-              <IntlText path='button.goBack' />
-            </Link>
-          </Button>
+          <LinkButton href='/guides' size='sm' variant='ghost'>
+            <ChevronLeftIcon />
+            <IntlText path='button.goBack' />
+          </LinkButton>
 
           <ShareButtton />
         </div>
@@ -70,32 +67,28 @@ const GuidePage = async ({ params }: GuidePageProps) => {
       <section className='flex flex-col items-start gap-6'>
         <nav className='flex w-full flex-col items-stretch gap-4 sm:flex-row'>
           {prevGuide && (
-            <Button asChild size='lg' variant='outline'>
-              <Link href={`/guides/${prevGuide.slug}`}>
-                <ChevronLeftIcon />
-                {prevGuide.title}
-              </Link>
-            </Button>
+            <LinkButton href={`/guides/${prevGuide.slug}`} size='lg' variant='outline'>
+              <ChevronLeftIcon />
+              {prevGuide.title}
+            </LinkButton>
           )}
           {nextGuide && (
-            <Button asChild size='lg' variant='outline'>
-              <Link href={`/guides/${nextGuide.slug}`}>
-                {nextGuide.title}
-                <ChevronRightIcon />
-              </Link>
-            </Button>
+            <LinkButton href={`/guides/${nextGuide.slug}`} size='lg' variant='outline'>
+              {nextGuide.title}
+              <ChevronRightIcon />
+            </LinkButton>
           )}
         </nav>
 
-        <Button asChild className='w-full sm:w-fit' variant='ghost'>
-          <Link
-            href='https://github.com/siberiacancode/juniors-bootcamp-portal/issues/new'
-            rel='noopener noreferrer'
-            target='_blank'
-          >
-            <IntlText path='button.editOnGitHub' /> <GithubIcon className='size-4' />
-          </Link>
-        </Button>
+        <LinkButton
+          className='w-full sm:w-fit'
+          href='https://github.com/siberiacancode/juniors-bootcamp-portal/issues/new'
+          rel='noopener noreferrer'
+          target='_blank'
+          variant='ghost'
+        >
+          <IntlText path='button.editOnGitHub' /> <GithubIcon className='size-4' />
+        </LinkButton>
       </section>
     </main>
   );

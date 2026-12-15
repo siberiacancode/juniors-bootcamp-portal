@@ -1,10 +1,9 @@
 'use client';
 
 import { useRender } from '@base-ui/react/use-render';
+import { typographyVariants } from '@siberiacancode/uikit';
 
 import { cn } from '@/lib/utils';
-
-import { typographyVariants } from './typography';
 
 const ProjectCard = ({ className, render, ...props }: useRender.ComponentProps<'article'>) =>
   useRender({

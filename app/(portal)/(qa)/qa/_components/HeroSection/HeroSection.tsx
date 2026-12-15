@@ -1,7 +1,6 @@
 import * as motion from 'motion/react-client';
-import Link from 'next/link';
 
-import { Button, Typography } from '@/components/ui';
+import { LinkButton, Typography } from '@/components/ui';
 import { IntlText } from '@/intl';
 import { cn } from '@/lib/utils';
 
@@ -39,20 +38,19 @@ export const HeroSection = () => (
       initial={{ opacity: 0, y: '10%' }}
       transition={{ delay: 0.6 }}
     >
-      <Button
-        asChild
+      <LinkButton
         className={cn(
           'relative h-16 w-full bg-action-primary text-[32px]/12 font-bold tracking-normal text-action-primary-fg hover:bg-action-primary-hover',
           'after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:border-2 after:border-action-primary after:bg-transparent hover:after:border-action-primary-hover',
           'after:-translate-x-1.5 after:translate-y-1.5 after:transition hover:after:translate-0',
           'animate-[pulse-cta_2s_ease-in-out_infinite] hover:paused'
         )}
+        href='#skills'
+
         size='lg'
       >
-        <Link href='#skills'>
-          <IntlText path='button.start' />
-        </Link>
-      </Button>
+        <IntlText path='button.start' />
+      </LinkButton>
     </motion.div>
   </motion.section>
 );

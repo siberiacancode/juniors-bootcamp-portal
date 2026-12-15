@@ -3,12 +3,10 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 
+import { IconButton, Input } from '@siberiacancode/uikit';
 import { cva } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
-
-import { IconButton } from './icon-button';
-import { Input } from './input';
 
 const InputGroup = ({ className, ...props }: ComponentProps<'div'>) => (
   <div
@@ -67,10 +65,10 @@ const InputGroupIconButton = ({
   className,
   type = 'button',
   ...props
-}: Omit<ComponentProps<typeof IconButton>, 'rounded' | 'size' | 'variant'>) => (
+}: Omit<ComponentProps<typeof IconButton>, 'shape' | 'size' | 'variant'>) => (
   <IconButton
-    rounded
     className={cn('text-input', className)}
+    shape='round'
     size='sm'
     type={type}
     variant={'ghost'}
@@ -85,6 +83,7 @@ const InputGroupInput = ({ className, ...props }: ComponentProps<typeof Input>) 
       className
     )}
     data-slot='input-group-control'
+    size='lg'
     {...props}
   />
 );
