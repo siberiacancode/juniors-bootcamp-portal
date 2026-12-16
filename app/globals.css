@@ -3,9 +3,13 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@siberiacancode/uikit/styles/base.css' layer(components);
+@import '@siberiacancode/uikit/styles/breadcrumb.css' layer(components);
 @import '@siberiacancode/uikit/styles/button.css' layer(components);
+@import '@siberiacancode/uikit/styles/drawer.css' layer(components);
 @import '@siberiacancode/uikit/styles/icon-button.css' layer(components);
 @import '@siberiacancode/uikit/styles/input.css' layer(components);
+@import '@siberiacancode/uikit/styles/navigation-menu.css' layer(components);
+@import '@siberiacancode/uikit/styles/project-card.css' layer(components);
 @import '@siberiacancode/uikit/styles/select.css' layer(components);
 @import '@siberiacancode/uikit/styles/typography.css' layer(components);
 
