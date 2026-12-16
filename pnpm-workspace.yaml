@@ -9,4 +9,4 @@ allowBuilds:
   lefthook: true
   sharp: true
 minimumReleaseAgeExclude:
-  - '@siberiacancode/uikit@1.2.2'
+  - '@siberiacancode/uikit'
