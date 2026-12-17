@@ -1,6 +1,10 @@
 'use client';
 
 export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -16,6 +20,9 @@ export {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
+  Empty,
+  EmptyDescription,
+  EmptyTitle,
   IconButton,
   Input,
   NavigationMenu,

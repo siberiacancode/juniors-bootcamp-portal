@@ -5,7 +5,7 @@ import { useIntl } from 'react-intl';
 
 import type { Project } from '@/types';
 
-import { GithubIcon } from '@/components/icons';
+import { EmptyFolderIcon, GithubIcon } from '@/components/icons';
 import {
   Button,
   Empty,
@@ -224,6 +224,7 @@ export const GallerySection = ({ projects }: GallerySectionProps) => {
 
       {!state.filteredProjects.length && (
         <Empty>
+          <EmptyFolderIcon height={80} width={80} />
           <EmptyTitle>
             <IntlText path='page.projects.empty.title' />
           </EmptyTitle>

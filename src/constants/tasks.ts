@@ -4,7 +4,7 @@ import {
   PizzaIcon,
   PopcornIcon,
   VideoGameIcon
-} from '@/components/icons/fluent';
+} from '@siberiacancode/uikit/icons';
 
 import { LINKS } from './links';
 

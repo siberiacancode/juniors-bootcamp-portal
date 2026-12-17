@@ -5,19 +5,19 @@ import * as motion from 'motion/react-client';
 import { useState } from 'react';
 
 import { MascotDefaultIllustration } from '@/components/illustrations';
-import { Typography } from '@/components/ui';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Typography
+} from '@/components/ui';
 import { IntlText } from '@/intl';
 import { cn } from '@/lib/utils';
 
 import type { Skill } from './types';
 
-import {
-  SkillProgress,
-  SkillsAccordion,
-  SkillsAccordionContent,
-  SkillsAccordionItem,
-  SkillsAccordionTrigger
-} from './components';
+import { SkillProgress } from './components';
 import { SKILL_AUTO_CHANGE_DELAY_SECONDS, SKILLS } from './constants';
 
 export const SkillsSection = () => {
@@ -66,29 +66,31 @@ export const SkillsSection = () => {
         <MascotDefaultIllustration className='h-67 w-auto' />
       </motion.div>
 
-      <SkillsAccordion
-        className='z-10 flex flex-col gap-4'
-        type='single'
-        value={activeSkillTitle}
-        onValueChange={(skillTitle) => setActiveSkillTitle(skillTitle as Skill)}
+      <Accordion
+        className='z-10'
+        value={[activeSkillTitle]}
+        onValueChange={([title]) => {
+          const skill = SKILLS.find((item) => item.title === title);
+          if (skill) setActiveSkillTitle(skill.title);
+        }}
       >
         {SKILLS.map((skill) => (
-          <SkillsAccordionItem
+          <AccordionItem
             key={skill.title}
             className={cn(
               isDesktop
                 ? 'flex flex-col rounded-32 border-0 bg-secondary px-10 py-8'
                 : 'rounded-32 border-0 bg-secondary p-6',
-              'data-[state=open]:bg-(--color-olive-100) data-[state=open]:text-action-primary'
+              'data-open:bg-(--color-olive-100) data-open:text-action-primary'
             )}
             value={skill.title}
           >
-            <SkillsAccordionTrigger>
+            <AccordionTrigger className='items-center text-inherit'>
               <Typography as='span' variant={isDesktop ? 'title-lg' : 'title-md'}>
                 <IntlText path={skill.title} />
               </Typography>
-            </SkillsAccordionTrigger>
-            <SkillsAccordionContent className={cn(!isDesktop && 'flex flex-col gap-6')}>
+            </AccordionTrigger>
+            <AccordionContent className={cn('pt-2', !isDesktop && 'flex flex-col gap-6')}>
               {!isDesktop && (
                 <div
                   className={cn(
@@ -126,10 +128,10 @@ export const SkillsSection = () => {
                   <IntlText path={skill.description} />
                 </Typography>
               )}
-            </SkillsAccordionContent>
-          </SkillsAccordionItem>
+            </AccordionContent>
+          </AccordionItem>
         ))}
-      </SkillsAccordion>
+      </Accordion>
 
       <div className='z-10 hidden overflow-hidden lg:flex lg:self-start'>
         <div className='relative flex w-full items-center justify-center rounded-32 bg-secondary p-8'>
