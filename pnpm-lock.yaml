@@ -24,8 +24,8 @@ importers:
         specifier: ^1.0.22
         version: 1.0.22(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@siberiacancode/uikit':
-        specifier: 1.2.4
-        version: 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.2.5
+        version: 1.2.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@siberiacancode/yandex-metrika':
         specifier: ^1.1.0
         version: 1.1.0(react@19.3.1)
@@ -3060,8 +3060,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@siberiacancode/uikit@1.2.4':
-    resolution: {integrity: sha512-VHMLQfnDS58ruLDUE6zsadrRXeHxlKJOyc8UWGGxewyIPiTxSznMutuxOhHzC3CKbzqSAR9fKCrbHKpvKwV41Q==}
+  '@siberiacancode/uikit@1.2.5':
+    resolution: {integrity: sha512-hcbUxlr+3DThCt3PWDfhLPDxNid0LiWFcfR56hlIn6Yis3IYeyZjR7B3rn0ye7mIP6cXvmJA4eRhT6ht2OiCRg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -10092,7 +10092,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@siberiacancode/uikit@1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@siberiacancode/uikit@1.2.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fontsource-variable/nunito': 5.3.1
