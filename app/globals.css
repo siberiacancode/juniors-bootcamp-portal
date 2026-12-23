@@ -3,6 +3,7 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@siberiacancode/uikit/styles/base.css' layer(components);
+@import '@siberiacancode/uikit/styles/badge.css' layer(components);
 @import '@siberiacancode/uikit/styles/accordion.css' layer(components);
 @import '@siberiacancode/uikit/styles/breadcrumb.css' layer(components);
 @import '@siberiacancode/uikit/styles/button.css' layer(components);

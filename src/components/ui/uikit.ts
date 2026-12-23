@@ -5,6 +5,7 @@ export {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  Badge,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
